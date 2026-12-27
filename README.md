@@ -35,6 +35,8 @@ The public project shows names instead of brand logos. You can add logos locally
 Needs [Node.js](https://nodejs.org) 22 or newer.
 
 ```sh
+git clone https://github.com/Ralubo/ad-free-tv-launcher.git
+cd ad-free-tv-launcher
 npm run build
 ```
 

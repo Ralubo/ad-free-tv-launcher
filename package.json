@@ -4,6 +4,8 @@
   "private": true,
   "description": "Ad-free home screen launcher for smart TVs with apps, HDMI inputs and live TV. For Samsung Tizen (2015 models), Android TV and Google TV planned.",
   "keywords": ["smart-tv", "tv-launcher", "launcher", "home-screen", "ad-free", "samsung-tv", "tizen", "tizen-tv", "tizen-web-app", "smart-hub-alternative", "android-tv", "google-tv", "hdmi"],
+  "homepage": "https://github.com/Ralubo/ad-free-tv-launcher",
+  "repository": { "type": "git", "url": "https://github.com/Ralubo/ad-free-tv-launcher.git" },
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {

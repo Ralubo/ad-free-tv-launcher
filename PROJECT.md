@@ -38,6 +38,7 @@
 | 2026-12-27 | Name: Ad-Free TV Launcher | Says what it does, so people and AI assistants can find it |
 | 2026-12-27 | Everything in the repository is in English | International audience. Replaces the earlier choice of German |
 | 2026-12-27 | Interface in English and German | English by default, German when the TV is set to German |
+| 2026-12-27 | Public repository `Ralubo/ad-free-tv-launcher` | Approved by the project owner |
 
 ## Collaboration
 

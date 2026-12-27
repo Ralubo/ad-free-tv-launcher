@@ -11,15 +11,15 @@
 - [ ] Check whether the app can read the icons that ship with the TV
 - [ ] Remove the launcher from the device once and confirm [RECOVERY.md](RECOVERY.md)
 
-## Phase 2: Prepare publication
+## Phase 2: Publication
 
 - [x] Git, tests, protection against private data, license
 - [x] Project name and repository name: `ad-free-tv-launcher`
 - [x] English documentation
-- [ ] Decide on the author name for commits and license
-- [ ] Set the GitHub description and topics from `package.json`
-- [ ] Check CI after the first push
-- [ ] Approval by the project owner
+- [x] Author name for commits: the GitHub account of the project owner
+- [x] Approval by the project owner
+- [x] GitHub description and topics from `package.json`
+- [ ] First GitHub release, once version 0.3.0 is confirmed on the device
 
 ## Phase 3: Newer Samsung TVs
 
