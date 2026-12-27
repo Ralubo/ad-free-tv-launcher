@@ -7,7 +7,7 @@
 | Device | Year | System | Launcher | Remote | Apps | HDMI | Live TV | Profile |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Samsung UE43JU6050 | 2015 | Tizen 2.3.0 | 0.3.0 | ✅ | ✅ | ✅ HDMI 1 | ✅ | [Profile](devices/samsung-ue43ju6050.md) |
-| Amazon Fire TV Stick (3rd generation) | 2020 | Fire OS 7.6.3.3 | 0.4.1 | ✅ | ✅ | No inputs | No inputs | [Profile](devices/amazon-fire-tv-stick-3.md) |
+| Amazon Fire TV Stick (3rd generation) | 2020 | Fire OS 7.6.3.3 | 0.6.1 | ✅ | ✅ | No inputs | No inputs | [Profile](devices/amazon-fire-tv-stick-3.md) |
 
 ✅ tested and working · ⚠️ tested with limitations · ❌ tested, does not work · – not tested
 

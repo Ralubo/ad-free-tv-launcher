@@ -4,7 +4,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbe
 
 ## [0.6.1] - 2026-12-28
 
-Not installed on any device yet.
+Installed on a Fire TV Stick (3rd generation), the icon fills the tile in the app list of Amazon.
 
 ### Changed
 
