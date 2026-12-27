@@ -19,7 +19,7 @@
 - [x] Author name for commits: the GitHub account of the project owner
 - [x] Approval by the project owner
 - [x] GitHub description and topics from `package.json`
-- [ ] First GitHub release, once version 0.3.0 is confirmed on the device
+- [x] First GitHub release: version 0.3.0
 
 ## Phase 3: Newer Samsung TVs
 
