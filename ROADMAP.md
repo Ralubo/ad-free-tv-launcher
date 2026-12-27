@@ -5,7 +5,7 @@
 - [x] Machbarkeit am UE43JU6050 geprüft
 - [x] Startseite, Einstellungen, Hintergründe
 - [x] Version 0.1.1 am Gerät installiert und bestätigt
-- [ ] Version 0.2.0 (neue Projektstruktur) am Gerät testen
+- [x] Version 0.2.0 (neue Projektstruktur) am Gerät bestätigt
 - [ ] Umbenennen mit der Bildschirmtastatur am Gerät prüfen
 - [ ] PS4 am HDMI-Anschluss prüfen
 - [ ] Prüfen, ob die App liest, welche Symbole der Fernseher mitbringt

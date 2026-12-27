@@ -4,7 +4,7 @@ Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionsnu
 
 ## [0.2.0] - 2026-12-27
 
-Noch auf keinem Fernseher installiert. Im Browser und an einer nachgebildeten Tizen-Schnittstelle getestet.
+Installiert und bestätigt auf dem Samsung UE43JU6050.
 
 ### Neu
 

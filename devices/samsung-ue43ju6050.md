@@ -59,21 +59,21 @@ Nicht gefunden: Disney+, HBO Max, RTL+, Spotify. Disney+ und HBO Max gibt es lau
 
 | Funktion | Ergebnis | Launcher-Version | Datum |
 | --- | --- | --- | --- |
-| Installation und Aktualisierung | ✅ | 0.1.0, 0.1.1 | 2026-12-27 |
-| Darstellung | ✅ In 0.1.0 kurzzeitig eckige Kacheln, in 0.1.1 behoben | 0.1.1 | 2026-12-27 |
-| Bedienung mit der Fernbedienung | ✅ | 0.1.1 | 2026-12-27 |
-| App-Start | ✅ | 0.1.0 | 2026-12-27 |
-| HDMI 1 (PS5) | ✅ Bild und Ton | 0.1.0 | 2026-12-27 |
+| Installation und Aktualisierung | ✅ | 0.1.0, 0.1.1, 0.2.0 | 2026-12-27 |
+| Darstellung | ✅ In 0.1.0 kurzzeitig eckige Kacheln, in 0.1.1 behoben | 0.1.1, 0.2.0 | 2026-12-27 |
+| Bedienung mit der Fernbedienung | ✅ | 0.1.1, 0.2.0 | 2026-12-27 |
+| App-Start | ✅ | 0.1.0, 0.2.0 | 2026-12-27 |
+| HDMI 1 (PS5) | ✅ Bild und Ton | 0.1.0, 0.2.0 | 2026-12-27 |
 | PS5 danach mit der TV-Fernbedienung steuern | ❌ Geht nur, wenn HDMI 1 über die Source-Taste gewählt wurde | Test-App 0.1.3 | 2026-12-27 |
 | HDMI 2 (PS4) | – PS4 war nicht angeschlossen | | |
-| Live TV | ✅ | 0.1.0 | 2026-12-27 |
+| Live TV | ✅ | 0.1.0, 0.2.0 | 2026-12-27 |
 | App-Symbole vom Fernseher lesen | – | | |
 | Umbenennen mit Bildschirmtastatur | – | | |
 | Eigenes Bild direkt am Fernseher wählen | Nicht vorhanden, Einbau über den PC | | |
 | Start beim Einschalten | ❌ Das Menü bietet nur „Smart Hub“ und „Sendergebundene Apps“, keine zuletzt genutzte App | | 2026-12-27 |
 | Entfernen des Launchers | – | | |
 
-Version 0.2.0 ist auf diesem Gerät noch nicht installiert.
+Aktuell installiert: 0.2.0.
 
 ## Installation und Einrichtung
 
@@ -92,4 +92,3 @@ Der Launcher ist eine gewöhnliche App und verändert keine Systemdateien. Wege 
 
 - HDMI 2 mit angeschlossener PS4
 - Bildschirmtastatur, App-Symbole, Entfernen
-- Version 0.2.0
