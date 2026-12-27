@@ -1,6 +1,6 @@
 # Amazon Fire TV Stick (3rd generation)
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 **Evidence:** *Tested* (tried on the device), *Read* (reported by the device), *Stated* (user or data sheet), *Theoretical* (documentation, not tried)
 
@@ -22,6 +22,7 @@ Last updated: 2026-12-27
 | --- | --- | --- |
 | Page size | Without a wide viewport the WebView shows a page of 960 × 540, everything else is cut off | Tested |
 | Sleep | Apps can be started over ADB while the device sleeps, screenshots are black then. Wake it with `input keyevent KEYCODE_WAKEUP` | Tested |
+| Waking up through HDMI | Connected to a Samsung TV, the stick sometimes wakes up again right after going to sleep (`android.server.hdmi:WAKE`). Also happens without the launcher running | Tested |
 
 ## Interfaces
 
@@ -51,7 +52,7 @@ HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognise
 
 | Feature | Result | Launcher version | Date |
 | --- | --- | --- | --- |
-| Installation and update | ✅ | 0.4.0, 0.4.1 | 2026-12-27 |
+| Installation and update | ✅ | 0.4.0, 0.4.1, 0.5.0 | 2026-12-28 |
 | Display | ✅ Seen in screenshots. Twice the intended size in 0.4.0, fixed in 0.4.1 | 0.4.1 | 2026-12-27 |
 | Recognising apps | ✅ All ten apps in the table above | 0.4.0, 0.4.1 | 2026-12-27 |
 | Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
@@ -59,14 +60,15 @@ HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognise
 | Interface language following the device | ✅ German | 0.4.0 | 2026-12-27 |
 | App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
 | Smoothness | ✅ Judged by eye. Half of 44 measured frames took 25 ms or longer, while key events from the PC also used the processor | 0.4.1 | 2026-12-27 |
-| Opening automatically | – New in 0.5.0 | | |
-| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, a wide picture in 0.5.0 is not tested yet | 0.4.1 | 2026-12-27 |
+| Opening after waking up | ✅ Also when the home screen of Amazon was open before | 0.5.0 | 2026-12-28 |
+| Opening after a restart | – Test not valid: the launcher had been force-stopped shortly before, Android then sends no start signal | 0.5.0 | 2026-12-28 |
+| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, the update to the wide picture is not shown, even after a restart. Amazon seems to keep the old one | 0.5.0 | 2026-12-28 |
 | Renaming with the on-screen keyboard | – | | |
 | Removal | – | | |
 
-Currently installed: 0.4.1. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
+Currently installed: 0.5.0. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
 
 ## Open points
 
-- Version 0.5.0: opening automatically, picture in the app list
+- Version 0.5.0: opening after a restart, picture in the app list after a fresh installation
 - On-screen keyboard, removal
