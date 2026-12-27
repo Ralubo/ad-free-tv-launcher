@@ -51,19 +51,20 @@ HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognise
 
 | Feature | Result | Launcher version | Date |
 | --- | --- | --- | --- |
-| Installation | ✅ | 0.4.0 | 2026-12-27 |
-| Display | ❌ Twice the intended size, fix in 0.4.1 not tested yet | 0.4.0 | 2026-12-27 |
-| Recognising apps | ✅ All ten apps in the table above | 0.4.0 | 2026-12-27 |
+| Installation and update | ✅ | 0.4.0, 0.4.1 | 2026-12-27 |
+| Display | ✅ Seen in screenshots. Twice the intended size in 0.4.0, fixed in 0.4.1 | 0.4.1 | 2026-12-27 |
+| Recognising apps | ✅ All ten apps in the table above | 0.4.0, 0.4.1 | 2026-12-27 |
 | Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
-| Arrow keys, OK, Back, settings | ✅ With key events sent from the PC, not with the remote | 0.4.0 | 2026-12-27 |
+| Arrow keys, OK, Back, settings | ✅ With key events sent from the PC, not with the remote | 0.4.0, 0.4.1 | 2026-12-27 |
 | Interface language following the device | ✅ German | 0.4.0 | 2026-12-27 |
-| App banners as tiles | – | | |
+| App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
+| Smoothness | ⚠️ Half of 44 measured frames took 25 ms or longer, while the key events from the PC also used the processor. Not judged by eye yet | 0.4.1 | 2026-12-27 |
 | Renaming with the on-screen keyboard | – | | |
 | Removal | – | | |
 
-Currently installed: 0.4.0.
+Currently installed: 0.4.1. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
 
 ## Open points
 
-- Version 0.4.1: size, banners, smoothness, use with the real remote
+- Smoothness and use with the real remote
 - On-screen keyboard, removal
