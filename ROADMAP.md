@@ -2,51 +2,52 @@
 
 ## Phase 1: Samsung Tizen Legacy
 
-- [x] Machbarkeit am UE43JU6050 geprüft
-- [x] Startseite, Einstellungen, Hintergründe
-- [x] Version 0.1.1 am Gerät installiert und bestätigt
-- [x] Version 0.2.0 (neue Projektstruktur) am Gerät bestätigt
-- [ ] Umbenennen mit der Bildschirmtastatur am Gerät prüfen
-- [ ] PS4 am HDMI-Anschluss prüfen
-- [ ] Prüfen, ob die App liest, welche Symbole der Fernseher mitbringt
-- [ ] Entfernen des Launchers am Gerät durchspielen und [RECOVERY.md](RECOVERY.md) bestätigen
+- [x] Feasibility checked on the UE43JU6050
+- [x] Home screen, settings, backgrounds
+- [x] Version 0.2.0 confirmed on the device
+- [ ] Test version 0.3.0 (English and German) on the device
+- [ ] Check renaming with the on-screen keyboard on the device
+- [ ] Check the PS4 on its HDMI port
+- [ ] Check whether the app can read the icons that ship with the TV
+- [ ] Remove the launcher from the device once and confirm [RECOVERY.md](RECOVERY.md)
 
-## Phase 2: Veröffentlichung vorbereiten
+## Phase 2: Prepare publication
 
-- [x] Git, Tests, Schutz vor privaten Daten, Lizenz
-- [ ] Projektname und Name des GitHub-Repositorys festlegen
-- [ ] Autorenangabe für Commits und Lizenz festlegen
-- [ ] Englische README
-- [ ] CI nach dem ersten Push prüfen
-- [ ] Freigabe des Projektinhabers
+- [x] Git, tests, protection against private data, license
+- [x] Project name and repository name: `ad-free-tv-launcher`
+- [x] English documentation
+- [ ] Decide on the author name for commits and license
+- [ ] Set the GitHub description and topics from `package.json`
+- [ ] Check CI after the first push
+- [ ] Approval by the project owner
 
-## Phase 3: Neuere Samsung-Geräte
+## Phase 3: Newer Samsung TVs
 
-- [ ] Testgerät finden
-- [ ] `platforms/tizen/` umsetzen, siehe [Planung](platforms/tizen/README.md)
+- [ ] Find a test device
+- [ ] Implement `platforms/tizen/`, see the [plan](platforms/tizen/README.md)
 
-## Phase 4: Android TV und Google TV
+## Phase 4: Android TV and Google TV
 
-- [ ] Testgerät finden
-- [ ] `platforms/android-tv/` umsetzen, siehe [Planung](platforms/android-tv/README.md)
-- [ ] Launcher als Startbildschirm einrichten und die Rückkehr zum Original dokumentieren
+- [ ] Find a test device
+- [ ] Implement `platforms/android-tv/`, see the [plan](platforms/android-tv/README.md)
+- [ ] Set the launcher as the home screen and document the way back
 
-## Später
+## Later
 
-- [ ] LG webOS, siehe [Planung](platforms/webos/README.md)
-- [ ] Wetter, abschaltbar und ohne Konto
+- [ ] LG webOS, see the [plan](platforms/webos/README.md)
+- [ ] Weather, optional and without an account
 
-## Ideen aus den Referenzprojekten
+## Ideas from the reference projects
 
-Übernommen wird nur, was auf den Zielgeräten läuft, zur Lizenz passt und den Zielen in [PROJECT.md](PROJECT.md) entspricht.
+Something is only adopted if it runs on the target devices, fits the license and matches the goals in [PROJECT.md](PROJECT.md).
 
-| Idee | Quelle | Einschätzung |
+| Idea | Source | Assessment |
 | --- | --- | --- |
-| App-Start über Port 8001 auf alten Geräten | Glass Home | Umgesetzt, am UE43JU6050 bestätigt |
-| Gerätetabelle mit belegten Rückmeldungen | CleanFrame | Umgesetzt in [DEVICES.md](DEVICES.md) |
-| Prüfung auf private Daten vor jedem Commit | CleanFrame | Umgesetzt in `tests/repository.test.js` |
-| HDMI über `setSource()` und danach die TV-App | Glass Home | Für neuere Samsung-Geräte vorgemerkt |
-| Bildschirmschoner nur mit Fotos, abends gedimmt | Glass Home | Vorgemerkt, schont das Display |
-| Bilder vom Handy hochladen | Glass Home | Zurückgestellt, bräuchte einen Netzwerkdienst auf dem Fernseher |
-| Startbildschirm unter Android setzen und zurücksetzen | cleanyourtv | Für Phase 4 vorgemerkt |
-| Startbildschirm auf Samsung umstellen | CleanFrame | Abgelehnt, ändert Systemeinstellungen |
+| Launch apps through port 8001 on old devices | Glass Home | Done, confirmed on the UE43JU6050 |
+| Device table with documented reports | CleanFrame | Done in [DEVICES.md](DEVICES.md) |
+| Check for private data before each commit | CleanFrame | Done in `tests/repository.test.js` |
+| HDMI through `setSource()` followed by the TV app | Glass Home | Noted for newer Samsung TVs |
+| Screensaver with photos only, dimmed in the evening | Glass Home | Noted, protects the display |
+| Upload pictures from a phone | Glass Home | Postponed, would need a network service on the TV |
+| Set and restore the home screen on Android | cleanyourtv | Noted for phase 4 |
+| Replace the home screen on Samsung TVs | CleanFrame | Rejected, changes system settings |

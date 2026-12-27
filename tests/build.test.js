@@ -17,7 +17,7 @@ function hashes(dir) {
   }).sort();
 }
 
-platforms().forEach((platform) => test(`Build ${platform}: wiederholbar, vollstÃ¤ndig, ohne Logos`, () => {
+platforms().forEach((platform) => test(`Build ${platform}: repeatable, complete, without logos`, () => {
   const a = path.join(temp, `${platform}-a`);
   build(platform, { public: true, out: a });
   const b = path.join(temp, `${platform}-b`);
@@ -28,13 +28,13 @@ platforms().forEach((platform) => test(`Build ${platform}: wiederholbar, vollstÃ
   for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) { assert.ok(fs.existsSync(path.join(a, file)), file); }
 }));
 
-test('Versionsnummer landet im Paket', () => {
+test('The version ends up in the package', () => {
   const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   build('tizen-legacy', { public: true, out: path.join(temp, 'v') });
   assert.ok(fs.readFileSync(path.join(temp, 'v', 'config.xml'), 'utf8').includes(` version="${version}"`));
-  assert.ok(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').includes(`## [${version}]`), 'CHANGELOG.md nennt die Version nicht');
+  assert.ok(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').includes(`## [${version}]`), 'CHANGELOG.md does not list the version');
 });
 
-test('Unbekannte Plattform wird abgelehnt', () => {
-  assert.throws(() => build('../src'), /Unbekannte Plattform/);
+test('Unknown platforms are rejected', () => {
+  assert.throws(() => build('../src'), /Unknown platform/);
 });

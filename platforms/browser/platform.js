@@ -1,5 +1,5 @@
-/* PC-Browser: stellt einen Fernseher nach, damit sich die Oberfläche mit der Tastatur testen lässt.
-   Standard sind die am UE43JU6050 gefundenen Apps. Mit ?alle=1 gelten alle bekannten Apps als installiert. */
+/* PC browser: imitates a TV so the interface can be tested with a keyboard.
+   Uses the apps found on the UE43JU6050. With ?all=1 every known app counts as installed. */
 window.Launcher = window.Launcher || {};
 
 Launcher.platform = (function (L) {
@@ -13,15 +13,15 @@ Launcher.platform = (function (L) {
     ['Kbeo5u275B.maxdome', 'maxdome'], ['vYlbEeT4gk.ChiliTizen', 'CHILI'], ['org.tizen.browser', 'Web Browser']
   ];
   var EXTRA_APPS = [
-    ['MCmYXNxgcu.DisneyPlus', 'Disney+'], ['beispiel01.HBOMax', 'HBO Max'],
-    ['beispiel02.RTLplus', 'RTL+'], ['beispiel03.Spotify', 'Spotify']
+    ['MCmYXNxgcu.DisneyPlus', 'Disney+'], ['example01.HBOMax', 'HBO Max'],
+    ['example02.RTLplus', 'RTL+'], ['example03.Spotify', 'Spotify']
   ];
 
   function show(title) {
     var node = L.el('div');
     node.id = 'simulation';
     node.appendChild(L.el('div', 'big', title));
-    node.appendChild(L.el('div', 'small', 'Vorschau im Browser. Mit Esc geht es zurück zum Launcher.'));
+    node.appendChild(L.el('div', 'small', L.text.previewHint));
     L.$('stage').appendChild(node);
     function close() {
       node.parentNode.removeChild(node);
@@ -47,17 +47,17 @@ Launcher.platform = (function (L) {
   return {
     name: 'browser',
     fitToWindow: true,
-    appIds: {}, // die nachgestellten Apps werden am Namen erkannt
+    appIds: {}, // the imitated apps are recognised by name
     getApps: function (done) {
-      var list = /[?&]alle=1/.test(location.search) ? TV_APPS.concat(EXTRA_APPS) : TV_APPS;
+      var list = /[?&]all=1/.test(location.search) ? TV_APPS.concat(EXTRA_APPS) : TV_APPS;
       done(list.map(function (app) { return { id: app[0], name: app[1], icon: null }; }));
     },
-    launchApp: function (app, done) { done(null); show(app.name + ' öffnet sich'); },
+    launchApp: function (app, done) { done(null); show(L.fill(L.text.previewApp, app.name)); },
     openInput: function (type, port, done) {
       done(null);
-      show(type === 'TV' ? 'Umschalten auf den TV-Empfang' : 'Umschalten auf HDMI ' + port);
+      show(type === 'TV' ? L.text.previewTv : L.fill(L.text.previewHdmi, port));
     },
-    exit: function () { L.toast('Auf dem Fernseher schließt „Zurück“ hier den Launcher.'); },
+    exit: function () { L.toast(L.text.previewExit); },
     pickImage: pickImage
   };
 }(window.Launcher));

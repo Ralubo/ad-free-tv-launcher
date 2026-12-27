@@ -1,42 +1,44 @@
-# Projekt
+# Project
 
-## Ziele
+## Goals
 
-- Ein individueller, schneller und ansprechender Startbildschirm für Smart-TVs verschiedener Hersteller
-- Einheitliche Oberfläche auf allen Plattformen, getrennte Anbindung an das jeweilige System
-- Langfristig erweiterbar und als Open Source veröffentlichbar
+- A personal, fast and good-looking home screen for smart TVs from different makers
+- The same interface on every platform, with separate connections to each system
+- Extensible in the long run and publishable as open source
 
-## Anforderungen
+## Requirements
 
-**Gestaltung:** minimalistische Glasoberfläche mit eigener Handschrift, Vollbildhintergrund, abgerundeter Bereich im unteren Drittel, 1920 × 1080 mit 80 px Außenabstand, Kacheln in 16:9, Schrift Inter, Fokus durch leichte Vergrößerung und hellen Rahmen. Animiert werden nur `transform` und `opacity`.
+**Design:** minimal glass interface with its own character, full-screen background, rounded dock in the lower third, 1920 × 1080 with 80 px margins, 16:9 tiles, Inter typeface, focus shown by a slight zoom and a light ring. Only `transform` and `opacity` are animated.
 
-**Kacheln in Standardreihenfolge:** PS5, PS4, Netflix, Prime Video, YouTube, Disney+, HBO Max, RTL+, ARD Mediathek, ZDF Mediathek, Spotify, Live TV.
+**Tiles in default order:** PS5, PS4, Netflix, Prime Video, YouTube, Disney+, HBO Max, RTL+, ARD Mediathek, ZDF Mediathek, Spotify, Live TV.
 
-**Einstellungen:** Kacheln hinzufügen, ausblenden, umbenennen und verschieben, weitere HDMI-Quellen, Hintergrund, eigene Bilder, Transparenz, Kachelgröße, Uhr und Datum.
+**Settings:** add, hide, rename and move tiles, more HDMI sources, background, own pictures, transparency, tile size, clock and date.
 
-**Grenzen:**
+**Limits:**
 
-- Kein Root, keine Firmwareänderung, keine veränderten Systemkomponenten
-- Keine unnötigen Hintergrundprozesse und Netzwerkdienste
-- Live TV öffnet den normalen Empfang, ohne eigene Senderliste
-- Vorerst kein Wetter
+- No root, no firmware changes, no modified system components
+- No unnecessary background processes or network services
+- Live TV opens normal reception, without a channel list of its own
+- No weather for now
 
-## Entscheidungen
+## Decisions
 
-| Datum | Entscheidung | Grund |
+| Date | Decision | Reason |
 | --- | --- | --- |
-| 2026-12-27 | Eigene Entwicklung statt Fork | Keines der Referenzprojekte unterstützt Tizen 2.3 |
-| 2026-12-27 | ES5 ohne Framework, vorberechnete Unschärfe | WebKit 538 auf Tizen 2.3 kennt weder modernes JavaScript noch `backdrop-filter` |
-| 2026-12-27 | Apps auf Tizen 2.3 über Port 8001 starten | `tizen.application.launch()` meldet dort Erfolg, öffnet aber nichts |
-| 2026-12-27 | Bei HDMI und Live TV Quelle umschalten, dann beenden | Das Bild bleibt stehen. Die PS5 lässt sich danach nicht mit der TV-Fernbedienung steuern, das wurde als verzichtbar eingestuft |
-| 2026-12-27 | Höchstens sechs Kacheln pro Reihe, gleichmäßig verteilt | Einzelne Kacheln in der letzten Reihe wirkten unausgewogen |
-| 2026-12-27 | DAZN und Rakuten TV nicht im Standard | Wunsch aus dem Gerätetest, über „App hinzufügen“ weiter wählbar |
-| 2026-12-27 | Kein Ersatz des Samsung-Startbildschirms | Nur mit Eingriffen in Systemeinstellungen möglich, das ist ausgeschlossen |
-| 2026-12-27 | Gemeinsamer Teil in `src/`, Geräteanbindung in `platforms/` | Weitere Systeme ohne Umbau der Oberfläche |
-| 2026-12-27 | Markenlogos nur lokal, nie im Repository | Rechte für eine Veröffentlichung sind nicht geklärt |
-| 2026-12-27 | MIT-Lizenz | Kurz, verbreitet und passend zu den Referenzprojekten, die alle MIT nutzen |
-| 2026-12-27 | Dokumentation auf Deutsch | Arbeitssprache des Projekts, englische Fassung vor der Veröffentlichung vorgesehen |
+| 2026-12-27 | Own development instead of a fork | None of the reference projects supports Tizen 2.3 |
+| 2026-12-27 | ES5 without a framework, blur computed in advance | WebKit 538 on Tizen 2.3 supports neither modern JavaScript nor `backdrop-filter` |
+| 2026-12-27 | Launch apps on Tizen 2.3 through port 8001 | `tizen.application.launch()` reports success there but opens nothing |
+| 2026-12-27 | For HDMI and live TV switch the source, then exit | The picture stays. The PS5 cannot be controlled with the TV remote afterwards, which was judged acceptable |
+| 2026-12-27 | Up to six tiles per row, spread evenly | Single tiles in the last row looked unbalanced |
+| 2026-12-27 | DAZN and Rakuten TV are not default tiles | Feedback from the device test, still available through "Add app" |
+| 2026-12-27 | No replacement of the Samsung home screen | Only possible by changing system settings, which is ruled out |
+| 2026-12-27 | Shared part in `src/`, device code in `platforms/` | More systems without rebuilding the interface |
+| 2026-12-27 | Brand logos only locally, never in the repository | The rights for publishing them are not cleared |
+| 2026-12-27 | MIT license | Short, common and in line with the reference projects, which all use MIT |
+| 2026-12-27 | Name: Ad-Free TV Launcher | Says what it does, so people and AI assistants can find it |
+| 2026-12-27 | Everything in the repository is in English | International audience. Replaces the earlier choice of German |
+| 2026-12-27 | Interface in English and German | English by default, German when the TV is set to German |
 
-## Zusammenarbeit
+## Collaboration
 
-ChatGPT übernimmt Koordination und Gestaltungsplanung, Claude Code die technische Umsetzung. Über Installationen am Gerät und jede Veröffentlichung entscheidet der Projektinhaber.
+ChatGPT handles coordination and design planning, Claude Code the technical implementation. The project owner decides on every installation on a TV and on every publication.

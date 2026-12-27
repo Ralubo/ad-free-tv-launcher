@@ -1,46 +1,46 @@
 # Samsung Tizen Legacy
 
-Für Fernseher mit Tizen 2.3, Baujahr 2015. Getestet am [UE43JU6050](../../devices/samsung-ue43ju6050.md).
+For TVs with Tizen 2.3, model year 2015. Tested on the [UE43JU6050](../../devices/samsung-ue43ju6050.md).
 
-## Voraussetzungen
+## Requirements
 
-- [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html) mit Samsung Certificate Extension ab 2.0.73
-- Kostenloses Samsung-Konto
-- Fernseher und PC im selben Netzwerk
-- Node.js ab Version 22
+- [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html) with the Samsung Certificate Extension 2.0.73 or newer
+- A free Samsung account
+- TV and PC on the same network
+- Node.js 22 or newer
 
-## Einmalig einrichten
+## One-time setup
 
-1. **Entwicklermodus:** im Smart Hub „Apps“ öffnen, auf der Fernbedienung `12345` eingeben, einschalten, die IP-Adresse des PCs eintragen und den Fernseher neu starten.
-2. **Verbinden:** `sdb connect <TV-IP>`
-3. **Zertifikat:** im Certificate Manager ein Samsung-Zertifikat für diesen Fernseher anlegen, Stufe Public ([Anleitung](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/creating-certificates.html)). Autorenzertifikat und Passwort sicher aufbewahren, ohne sie sind keine Aktualisierungen möglich.
-4. **Einstellungen:** `tools/settings.example.json` nach `local/settings.json` kopieren, Pfad zur Tizen-CLI und Profilnamen eintragen.
-5. **Freigabe:** `tizen install-permit -s <TV-IP>:26101`
+1. **Developer mode:** open "Apps" in Smart Hub, enter `12345` on the remote, turn it on, enter the IP address of the PC and restart the TV.
+2. **Connect:** `sdb connect <TV-IP>`
+3. **Certificate:** create a Samsung certificate for this TV in the Certificate Manager, privilege level Public ([guide](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/creating-certificates.html)). Keep the author certificate and password safe, updates are impossible without them.
+4. **Settings:** copy `tools/settings.example.json` to `local/settings.json` and enter the Tizen CLI path and the profile name.
+5. **Permit:** `tizen install-permit -s <TV-IP>:26101`
 
-Falls Tizen Studio 6.1 oder der Certificate Manager unter Windows nicht starten: `tools/start-tizen-studio.cmd` und `tools/start-certificate-manager.cmd`.
+If Tizen Studio 6.1 or the Certificate Manager does not start on Windows: `tools/start-tizen-studio.cmd` and `tools/start-certificate-manager.cmd`.
 
-## Bauen und installieren
+## Build and install
 
 ```sh
 npm run package:tizen-legacy
 ```
 
-Das signierte Paket liegt danach in `dist/`. In einen Ordner ohne Leerzeichen kopieren und installieren:
+The signed package is then in `dist/`. Copy it to a folder without spaces in its path and install it:
 
 ```sh
-tizen install -n <Paket>.wgt -s <TV-IP>:26101 -- <Ordner>
+tizen install -n <package>.wgt -s <TV-IP>:26101 -- <folder>
 ```
 
-Der Launcher erscheint bei den Apps als „Launcher“. Vom PC aus starten:
+The launcher appears among the apps as "Launcher". Start it from the PC:
 
 ```sh
 sdb -s <TV-IP>:26101 shell 0 was_execute TVLaunch01.Home
 ```
 
-Entfernen: [RECOVERY.md](../../RECOVERY.md)
+Removal: [RECOVERY.md](../../RECOVERY.md)
 
-## Besonderheiten
+## Specifics
 
-- App-Start über `POST http://127.0.0.1:8001/api/v2/applications/<ID>`, weil `tizen.application.launch()` nichts öffnet
-- Nach dem Umschalten auf HDMI oder TV beendet sich der Launcher, damit das Bild stehen bleibt
-- Berechtigungen, alle Stufe Public: `application.info` (App-Liste), `internet` (Port 8001), `tv.window` (Quellen)
+- Apps are launched through `POST http://127.0.0.1:8001/api/v2/applications/<ID>` because `tizen.application.launch()` opens nothing
+- After switching to HDMI or TV the launcher exits so the picture stays
+- Privileges, all level Public: `application.info` (app list), `internet` (port 8001), `tv.window` (sources)

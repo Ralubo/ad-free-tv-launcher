@@ -1,10 +1,10 @@
-/* Start und Tastensteuerung */
+/* Startup and key handling */
 (function (L) {
   'use strict';
 
   var KEYS = {
     37: 'left', 38: 'up', 39: 'right', 40: 'down', 13: 'ok',
-    10009: 'back', 27: 'back', 8: 'back' // Samsung-Fernbedienung, Esc und Rücktaste
+    10009: 'back', 27: 'back', 8: 'back' // Samsung remote, Esc and Backspace
   };
   var IME_DONE = 65376;
   var IME_CANCEL = 65385;
@@ -39,6 +39,7 @@
     if (L.settings.isOpen()) { L.home.tick(); } else { loadApps(); }
   }
 
+  document.documentElement.lang = L.language;
   L.store.load();
   if (L.platform.fitToWindow) {
     window.addEventListener('resize', fit);

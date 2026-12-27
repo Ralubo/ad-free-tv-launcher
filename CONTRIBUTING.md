@@ -1,10 +1,8 @@
-# Mitmachen
+# Contributing
 
-Das Projekt ist noch nicht veröffentlicht. Diese Anleitung gilt ab der Veröffentlichung.
+## Setup
 
-## Einrichten
-
-Benötigt Git und Node.js ab Version 22. Für die Bildaufbereitung zusätzlich Python ab 3.11.
+Needs Git and Node.js 22 or newer. Preparing pictures also needs Python 3.11 or newer.
 
 ```sh
 git config core.hooksPath .githooks
@@ -12,23 +10,24 @@ npm run build
 npm test
 ```
 
-Der Hook prüft vor jedem Commit auf private Daten und ungeklärte Dateien. Eigene Sperrwörter wie Name oder Gerätekennung gehören in `local/blocklist.txt`, je Zeile eines.
+The hook checks every commit for private data and files of unknown origin. Put your own blocked words, such as your name or device ID, into `local/blocklist.txt`, one per line.
 
-## Gerät melden
+## Report a device
 
-Rückmeldungen von echten Fernsehern helfen am meisten, auch wenn etwas nicht geht. [devices/TEMPLATE.md](devices/TEMPLATE.md) ausfüllen und nur eintragen, was du selbst ausprobiert hast.
+Reports from real TVs help the most, even if something does not work. Fill in [devices/TEMPLATE.md](devices/TEMPLATE.md) and only enter what you tried yourself.
 
-Neue Samsung-Modelle lassen sich mit der Test-App in `tools/probe-app/` untersuchen. Sie zeigt Browser-Engine, Eingänge und installierte Apps.
+New Samsung models can be examined with the probe app in `tools/probe-app/`. It shows the browser engine, inputs and installed apps.
 
-## Änderungen
+## Changes
 
-- Regeln für Code, Dokumentation und Commits stehen in [AGENTS.md](AGENTS.md). Sie gelten auch für Menschen.
-- Größere Vorhaben vorher in einem Issue absprechen.
-- Neue Plattform: Ordner unter `platforms/` anlegen und die Schnittstelle aus [ARCHITECTURE.md](ARCHITECTURE.md) erfüllen. Dazu gehören ein Geräteprofil und ein beschriebener Rückweg in [RECOVERY.md](RECOVERY.md).
-- Bilder, Logos und Schriften nur mit geklärter Lizenz und Eintrag in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- The rules for code, documentation and commits are in [AGENTS.md](AGENTS.md). They apply to humans too.
+- Discuss larger plans in an issue first.
+- New language: copy a block in `src/js/text.js` and translate it.
+- New platform: create a folder in `platforms/` and implement the interface from [ARCHITECTURE.md](ARCHITECTURE.md). A device profile and a described way back in [RECOVERY.md](RECOVERY.md) are part of it.
+- Pictures, logos and fonts only with a cleared license and an entry in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Beiträge stehen unter der [MIT-Lizenz](LICENSE).
+Contributions are licensed under the [MIT license](LICENSE).
 
-## Nie veröffentlichen
+## Never publish
 
-Zertifikate, Passwörter, DUID, Seriennummern, IP-Adressen und Fotos, auf denen so etwas zu lesen ist.
+Certificates, passwords, DUID, serial numbers, IP addresses, and photos that show any of these.

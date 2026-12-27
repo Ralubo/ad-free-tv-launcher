@@ -6,9 +6,9 @@ const vm = require('node:vm');
 const ROOT = path.join(__dirname, '..');
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
 
-// Führt Launcher-Dateien ohne Browser in einer abgeschotteten Umgebung aus
+// Runs launcher files without a browser in an isolated context
 function sandbox(files, globals = {}) {
-  const box = { console, ...globals };
+  const box = { console, navigator: { language: 'en-US' }, location: { search: '' }, ...globals };
   box.window = box;
   vm.createContext(box);
   files.forEach((file) => vm.runInContext(read(file), box, { filename: file }));

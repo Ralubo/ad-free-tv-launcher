@@ -1,9 +1,9 @@
-"""Bereitet Bilder für den Launcher auf.
+"""Prepares pictures for the launcher.
 
-python tools/build_assets.py            mitgelieferte Hintergründe aus assets/ und das Launcher-Symbol
-python tools/build_assets.py --local    eigene Logos und Hintergründe aus local/ nach local/generated/
+python tools/build_assets.py            bundled backgrounds from assets/ and the launcher icon
+python tools/build_assets.py --local    your own logos and backgrounds from local/ to local/generated/
 
-Benötigt die Pakete aus tools/requirements.txt.
+Needs the packages from tools/requirements.txt.
 """
 import io
 import json
@@ -24,7 +24,7 @@ TILE = (512, 288)
 SCREEN = (1920, 1080)
 BLUR = (480, 270)
 
-# Schriftzüge aus SVG: Grundfarbe, Breite relativ zur Kachel, optional einfarbige Logofarbe
+# Word marks from SVG: ground color, width relative to the tile, optional single logo color
 WORDMARKS = {
     'ps5': ('#ffffff', 0.72, None),
     'ps4': ('#0070d1', 0.72, '#ffffff'),
@@ -32,7 +32,7 @@ WORDMARKS = {
     'youtube': ('#ffffff', 0.68, None),
     'spotify': ('#000000', 0.64, None),
 }
-# Offizielle App-Symbole: Symbolhöhe relativ zur Kachelhöhe, abzuschneidende Glanzkante
+# Official app icons: icon height relative to the tile height, glossy edge to trim
 ICONS = {'prime': (1.05, 0.02), 'disney': (1.3, 0.01), 'hbomax': (1.1, 0.07), 'rtlplus': (1.45, 0.02),
          'zdf': (1.15, 0.07), 'dazn': (1.02, 0.02), 'wow': (1.3, 0.01), 'rakuten': (1.02, 0.02)}
 
@@ -60,7 +60,7 @@ def wordmark_tile(name, ground, share, color):
 
 
 def icon_tile(name, scale, trim):
-    """Setzt das Symbol mittig ein und führt seinen eigenen Hintergrund bis zum Kachelrand weiter."""
+    """Centers the icon and extends its own background to the edges of the tile."""
     icon = Image.open(LOCAL / 'icons' / f'{name}.png').convert('RGB')
     size = icon.width
     edge = round(size * trim)
@@ -78,7 +78,7 @@ def icon_tile(name, scale, trim):
 
 
 def gradient():
-    """Dunkler abstrakter Verlauf, eigene Gestaltung."""
+    """Dark abstract gradient, own design."""
     w, h = SCREEN
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     x, y = x / w, y / h
@@ -111,8 +111,8 @@ def clean(folder):
 
 
 def save_icon(path):
-    """Launcher-Symbol: sechs Glaskacheln auf dem dunklen Verlauf, eigene Gestaltung."""
-    ground = Image.open(PUBLIC / 'verlauf.jpg').convert('RGBA').resize((2048, 1152)).crop((600, 0, 1752, 1152))
+    """Launcher icon: six glass tiles on the dark gradient, own design."""
+    ground = Image.open(PUBLIC / 'gradient.jpg').convert('RGBA').resize((2048, 1152)).crop((600, 0, 1752, 1152))
     glass = Image.new('RGBA', ground.size)
     draw = ImageDraw.Draw(glass)
     draw.rounded_rectangle((110, 330, 1042, 822), 90, fill=(255, 255, 255, 46), outline=(255, 255, 255, 120), width=6)
@@ -125,10 +125,10 @@ def save_icon(path):
 
 def build_public():
     clean(PUBLIC)
-    for key, dim in (('bergsee', 1), ('wald', 1), ('ozean', 0.68)):
+    for key, dim in (('lake', 1), ('forest', 1), ('ocean', 0.68)):
         photo = Image.open(PHOTOS / f'{key}.jpg').convert('RGB')
         save_background(photo.point(lambda v, d=dim: round(v * d)), key, PUBLIC)
-    save_background(gradient(), 'verlauf', PUBLIC)
+    save_background(gradient(), 'gradient', PUBLIC)
     save_icon(ROOT / 'platforms' / 'tizen-legacy' / 'icon.png')
 
 
@@ -148,10 +148,10 @@ def build_local():
     entries = []
     own = sorted(p for p in (LOCAL / 'backgrounds').glob('*') if p.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp'))
     for number, path in enumerate(own, 1):
-        save_background(Image.open(path), f'eigen-{number}', backgrounds)
-        entries.append({'key': f'eigen-{number}', 'name': path.stem})
+        save_background(Image.open(path), f'local-{number}', backgrounds)
+        entries.append({'key': f'local-{number}', 'name': path.stem})
     (GENERATED / 'backgrounds.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f'{len(list(tiles.glob("*")))} Logos, {len(entries)} eigene Hintergründe')
+    print(f'{len(list(tiles.glob("*")))} logos, {len(entries)} own backgrounds')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-/* Tizen 2.3 nutzt WebKit 538: nur ES5, alte CSS-Präfixe, kein Grid. */
+/* Tizen 2.3 uses WebKit 538: ES5 only, old CSS prefixes, no grid. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -18,11 +18,11 @@ files.forEach((file) => test(`ES5: ${file}`, () => {
 
 const css = read('src/css/style.css').replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('CSS ohne Funktionen, die WebKit 538 fehlen', () => {
+test('CSS avoids features missing in WebKit 538', () => {
   assert.doesNotMatch(css, /display:\s*grid|\bgap:|var\(|\binset:|backdrop-filter|woff2/);
 });
 
-test('CSS-Präfixe vollständig', () => {
+test('CSS prefixes are complete', () => {
   for (const prop of ['transform', 'transition', 'border-radius', 'box-shadow', 'align-items', 'justify-content']) {
     const plain = css.match(new RegExp(`[^-]\\b${prop}:`, 'g')) || [];
     const prefixed = css.match(new RegExp(`-webkit-${prop}:`, 'g')) || [];
@@ -30,7 +30,7 @@ test('CSS-Präfixe vollständig', () => {
   }
 });
 
-test('Animiert werden nur transform und opacity', () => {
+test('Only transform and opacity are animated', () => {
   const props = (css.match(/[^-]transition:[^;]+/g) || []).flatMap((rule) => rule.split('transition:')[1].split(',').map((part) => part.trim().split(' ')[0]));
   assert.ok(props.length > 0);
   assert.deepStrictEqual(props.filter((prop) => !['transform', 'opacity'].includes(prop)), []);

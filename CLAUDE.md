@@ -2,25 +2,25 @@
 
 @AGENTS.md
 
-## Umgebung
+## Environment
 
-- Der Projektinhaber spricht Deutsch und möchte kurze, einfache Antworten.
-- `local/settings.json` enthält den Pfad zur Tizen-CLI und den Profilnamen. Werte daraus nicht in versionierte Dateien übernehmen.
-- `private/` enthält ursprüngliche Testprotokolle und alte Pakete, nur zum Nachschlagen.
+- The project owner speaks German and wants short, simple answers. Repository content stays in English.
+- `local/settings.json` holds the Tizen CLI path and the profile name. Do not copy values from it into versioned files.
+- `private/` holds original test logs and old packages, for reference only.
 
-## Befehle
+## Commands
 
-| Zweck | Befehl |
+| Purpose | Command |
 | --- | --- |
-| Vorschau bauen | `npm run build`, danach den Server `launcher` aus `.claude/launch.json` starten |
+| Build the preview | `npm run build`, then start the server `launcher` from `.claude/launch.json` |
 | Tests | `npm test` |
-| Signiertes Paket | `npm run package:tizen-legacy` (installiert nichts) |
-| Eigene Logos und Bilder aufbereiten | `python tools/build_assets.py --local` |
-| Screenshots für die README | `node tools/screenshots.js` |
+| Signed package | `npm run package:tizen-legacy` (installs nothing) |
+| Prepare own logos and pictures | `python tools/build_assets.py --local` |
+| Screenshots for the README | `node tools/screenshots.js` |
 
-## Am Fernseher
+## On the TV
 
-- Installation und Start: [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md)
-- Erst nach ausdrücklichem Ja zur konkreten Version installieren. Ein früheres Ja gilt nicht weiter.
-- Nach dem Start den Zustand über Port 8001 abfragen. Das Bild sieht nur der Nutzer, deshalb nach der Darstellung fragen.
-- Nach der Rückmeldung Geräteprofil, `DEVICES.md` und `CHANGELOG.md` aktualisieren.
+- Installation and start: [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md)
+- Install only after an explicit yes to the specific version. An earlier yes does not carry over.
+- After starting, query the state through port 8001. Only the user sees the picture, so ask how it looks.
+- After the feedback, update the device profile, `DEVICES.md` and `CHANGELOG.md`.

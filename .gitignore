@@ -1,15 +1,15 @@
-# Nur lokal: eigene Logos, Bilder, Einstellungen
+# Local only: your own logos, pictures, settings
 /local/
-# Nie veröffentlichen: private Protokolle, alte Pakete, Originaldokumente
+# Never publish: private logs, old packages, original documents
 /private/
-# Fremde Repositories, siehe tools/fetch-references.js
+# Third-party repositories, see tools/fetch-references.js
 /references/
-# Erzeugt
+# Generated
 /build/
 /dist/
 node_modules/
 __pycache__/
-# Zertifikate, Schlüssel, Pakete
+# Certificates, keys, packages
 *.p12
 *.pfx
 *.pem

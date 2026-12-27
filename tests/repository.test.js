@@ -1,5 +1,5 @@
-/* Wächter für die Veröffentlichung: prüft alles, was Git aufnehmen würde.
-   Eigene Sperrwörter (Name, Kennungen) stehen lokal in local/blocklist.txt, je Zeile eines. */
+/* Guard for publishing: checks everything Git would pick up.
+   Your own blocked words (name, IDs) go into local/blocklist.txt, one per line. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -13,24 +13,24 @@ const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'
 const binary = /\.(png|jpg|woff)$/;
 const texts = files.filter((file) => !binary.test(file) && file !== 'tests/repository.test.js');
 
-test('Keine Schlüssel, Pakete, privaten Ordner oder Referenzprojekte', () => {
+test('No keys, packages, private folders or reference projects', () => {
   assert.ok(files.length > 20);
   assert.deepStrictEqual(files.filter((file) => /\.(p12|pfx|pem|key|crt|cer|csr|pwd|jks|keystore|wgt|tpk|apk|ipk|zip|t?gz)$|(^|\/)(profiles|device-profile)\.xml$|^(local|private|references|build|dist)\//i.test(file)), []);
 });
 
 const patterns = {
-  'private Netzwerkadresse': /\b(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/,
-  'Hardwareadresse': /\b([0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b/i,
-  'Benutzerordner': /[a-z]:[\\/]+users[\\/]|\/home\/[a-z]|\/Users\/[a-z]/i,
-  'E-Mail-Adresse': /[\w.+-]+@[\w-]+\.[a-z]{2,}/i,
-  'privater Schlüssel': /-----BEGIN [A-Z ]*PRIVATE KEY/,
-  'Passwort oder Token': /\b(password|passwort|secret|token|api_?key)\b\s*[:=]\s*['"][^'"]+['"]/i
+  'private network address': /\b(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/,
+  'hardware address': /\b([0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b/i,
+  'user folder': /[a-z]:[\\/]+users[\\/]|\/home\/[a-z]|\/Users\/[a-z]/i,
+  'email address': /[\w.+-]+@[\w-]+\.[a-z]{2,}/i,
+  'private key': /-----BEGIN [A-Z ]*PRIVATE KEY/,
+  'password or token': /\b(password|passwort|secret|token|api_?key)\b\s*[:=]\s*['"][^'"]+['"]/i
 };
-Object.entries(patterns).forEach(([label, pattern]) => test(`Text ohne: ${label}`, () => {
+Object.entries(patterns).forEach(([label, pattern]) => test(`Text without: ${label}`, () => {
   assert.deepStrictEqual(texts.filter((file) => file !== 'src/fonts/LICENSE.txt' && pattern.test(read(file))), []);
 }));
 
-test('Text ohne lokale Sperrwörter', { skip: !fs.existsSync(path.join(ROOT, 'local/blocklist.txt')) }, () => {
+test('Text without locally blocked words', { skip: !fs.existsSync(path.join(ROOT, 'local/blocklist.txt')) }, () => {
   const words = read('local/blocklist.txt').split(/\r?\n/).map((word) => word.trim().toLowerCase()).filter(Boolean);
   assert.deepStrictEqual(files.filter((file) => {
     const content = (file + (binary.test(file) ? fs.readFileSync(path.join(ROOT, file), 'latin1') : read(file))).toLowerCase();
@@ -38,12 +38,12 @@ test('Text ohne lokale Sperrwörter', { skip: !fs.existsSync(path.join(ROOT, 'lo
   }), []);
 });
 
-test('Jede Bild- und Schriftdatei hat einen Quellennachweis', () => {
+test('Every picture and font has a listed source', () => {
   const notices = read('THIRD_PARTY_NOTICES.md');
   assert.deepStrictEqual(files.filter((file) => binary.test(file) && !notices.includes(file.replace(/-(blur|thumb)(?=\.jpg$)/, ''))), []);
 });
 
-test('Links in der Dokumentation führen zu vorhandenen Dateien', () => {
+test('Links in the documentation point to existing files', () => {
   const broken = files.filter((file) => file.endsWith('.md')).flatMap((file) => [...read(file).matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)/g)]
     .filter(([, target]) => !fs.existsSync(path.join(ROOT, path.dirname(file), target))).map(([, target]) => `${file} -> ${target}`));
   assert.deepStrictEqual(broken, []);

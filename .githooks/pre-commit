@@ -1,3 +1,3 @@
 #!/bin/sh
-# Verhindert Commits mit privaten Daten, Schlüsseln, Paketen oder ungeklärten Bildern
+# Blocks commits with private data, keys, packages or pictures of unknown origin
 exec node --test tests/repository.test.js

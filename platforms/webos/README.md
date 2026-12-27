@@ -1,5 +1,5 @@
-# LG webOS (Idee)
+# LG webOS (idea)
 
-**Nicht begonnen, nicht untersucht.** webOS führt Web-Apps aus, `src/` könnte also weitgehend passen.
+**Not started, not examined.** webOS runs web apps, so most of `src/` could fit.
 
-Zu klären sind Installation über LGs Entwicklermodus, App-Start, HDMI-Umschaltung und die Laufzeit der Entwicklerfreigabe. Geräte mit Root sind nicht das Ziel.
+Open questions are installation through LG developer mode, app launch, HDMI switching and how long the developer permission lasts. Rooted devices are not a goal.

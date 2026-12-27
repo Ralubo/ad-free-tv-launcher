@@ -1,7 +1,7 @@
-/* Baut und signiert ein Tizen-Paket nach dist/. Installiert nichts.
+/* Builds and signs a Tizen package into dist/. Installs nothing.
    node tools/package-tizen.js tizen-legacy [--public]
-   Pfad zur Tizen-CLI und Zertifikatsprofil: Umgebungsvariablen TIZEN_CLI und TIZEN_PROFILE
-   oder local/settings.json (Vorlage: tools/settings.example.json). */
+   Tizen CLI path and certificate profile: environment variables TIZEN_CLI and TIZEN_PROFILE
+   or local/settings.json (template: tools/settings.example.json). */
 'use strict';
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -14,11 +14,11 @@ const settings = fs.existsSync(settingsFile) ? JSON.parse(fs.readFileSync(settin
 const cli = process.env.TIZEN_CLI || settings.tizenCli;
 const profile = process.env.TIZEN_PROFILE || settings.tizenProfile;
 if (!cli || !profile) {
-  console.error('Es fehlt der Pfad zur Tizen-CLI oder das Zertifikatsprofil, siehe tools/settings.example.json.');
+  console.error('The Tizen CLI path or the certificate profile is missing, see tools/settings.example.json.');
   process.exit(1);
 }
 
-// Die Tizen-CLI verträgt keine Leerzeichen im Pfad, deshalb ein Zwischenordner
+// The Tizen CLI cannot handle spaces in paths, hence the temporary folder
 const work = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'tv-launcher-'));
 try {
   const platform = process.argv[2];
@@ -30,7 +30,7 @@ try {
   });
   const file = fs.readdirSync(out).find((name) => name.endsWith('.wgt'));
   if (result.status !== 0 || !file) { throw new Error((result.stdout || '') + (result.stderr || '') || String(result.error)); }
-  const target = path.join(ROOT, 'dist', `smart-tv-launcher-${version}-${platform}.wgt`);
+  const target = path.join(ROOT, 'dist', `ad-free-tv-launcher-${version}-${platform}.wgt`);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(path.join(out, file), target);
   console.log(target);

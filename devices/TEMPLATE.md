@@ -1,43 +1,43 @@
-# Hersteller Modell
+# Maker Model
 
-Letzte Aktualisierung: JJJJ-MM-TT
+Last updated: YYYY-MM-DD
 
-**Belege:** *Getestet* (am Gerät ausprobiert), *Ausgelesen* (vom Gerät gemeldet), *Angabe* (Nutzer oder Datenblatt), *Theoretisch* (Dokumentation, nicht ausprobiert)
+**Evidence:** *Tested* (tried on the device), *Read* (reported by the device), *Stated* (user or data sheet), *Theoretical* (documentation, not tried)
 
-## Gerät
+## Device
 
-| Merkmal | Wert | Beleg |
+| Property | Value | Evidence |
 | --- | --- | --- |
-| Hersteller, Modell | | |
-| Baujahr | | |
-| Betriebssystem | | |
+| Maker, model | | |
+| Model year | | |
+| Operating system | | |
 | Firmware | | |
-| Auflösung der Oberfläche | | |
-| Browser-Engine | | |
-| Launcher-Plattform | | |
+| Interface resolution | | |
+| Browser engine | | |
+| Launcher platform | | |
 
-## Technische Einschränkungen
+## Technical limits
 
-## Schnittstellen
+## Interfaces
 
-| Schnittstelle | Zweck | Ergebnis | Beleg |
+| Interface | Purpose | Result | Evidence |
 | --- | --- | --- | --- |
 
-## Funktionen
+## Features
 
-| Funktion | Ergebnis | Launcher-Version | Datum |
+| Feature | Result | Launcher version | Date |
 | --- | --- | --- | --- |
 | Installation | – | | |
-| Darstellung und Bedienung | – | | |
-| App-Start | – | | |
-| HDMI-Quellen | – | | |
+| Display and remote control | – | | |
+| Launching apps | – | | |
+| HDMI sources | – | | |
 | Live TV | – | | |
-| Umbenennen mit Bildschirmtastatur | – | | |
-| Start beim Einschalten | – | | |
-| Entfernen | – | | |
+| Renaming with the on-screen keyboard | – | | |
+| Start when the TV turns on | – | | |
+| Removal | – | | |
 
-## Installation und Einrichtung
+## Installation and setup
 
-## Wiederherstellung
+## Recovery
 
-## Offen
+## Open points

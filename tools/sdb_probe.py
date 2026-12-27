@@ -1,10 +1,10 @@
-"""Minimaler, rein lesender SDB-Client (Samsung/Tizen Debug Bridge, ADB-Drahtformat).
+"""Minimal read-only SDB client (Samsung/Tizen Debug Bridge, ADB wire format).
 
-Baut eine Verbindung auf, liest das Geraetebanner und fragt Dienste ab.
-Es wird nichts installiert, geschrieben oder gestartet.
-Die Geraetekennung (DUID) wird nur mit --duid ausgegeben. Diese Ausgabe nie weitergeben.
+Connects, reads the device banner and queries services.
+Installs, writes and starts nothing.
+The device ID (DUID) is only printed with --duid. Never share that output.
 
-Aufruf: python sdb_probe.py [--duid] <TV-IP> [Dienst ...]
+Usage: python sdb_probe.py [--duid] <TV-IP> [service ...]
 """
 import socket
 import struct
@@ -26,7 +26,7 @@ def recv_exact(sock, n):
     while len(buf) < n:
         chunk = sock.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError("Verbindung vom TV geschlossen")
+            raise ConnectionError("connection closed by the TV")
         buf += chunk
     return buf
 
@@ -62,7 +62,7 @@ def main():
     host = args[0]
     services = args[1:] or DEFAULT_SERVICES
     for version in (0x01000000, 0x02000000):
-        print(f"== Handshake, Protokollversion {version:#x}")
+        print(f"== Handshake, protocol version {version:#x}")
         try:
             with socket.create_connection((host, 26101), timeout=8) as sock:
                 send(sock, CNXN, version, 256 * 1024, b"host::\0")
@@ -75,17 +75,17 @@ def main():
                     print(f"-- {service}")
                     try:
                         opened, out = query(sock, i, service)
-                        print(f"geoeffnet={opened} bytes={len(out)}")
+                        print(f"opened={opened} bytes={len(out)}")
                         if service == "capability:" and len(out) >= 2:
-                            out = out[2:]  # 16-Bit-Laengenfeld vor dem Text
+                            out = out[2:]  # 16-bit length field before the text
                         if "duid" in service and "--duid" not in sys.argv:
-                            out = b"(verborgen, siehe --duid)"
+                            out = b"(hidden, see --duid)"
                         print(out.decode("utf-8", "replace"))
                     except socket.timeout:
-                        print("Zeitueberschreitung")
+                        print("timeout")
                 return 0
         except (OSError, ConnectionError) as exc:
-            print(f"Fehler: {type(exc).__name__}: {exc}")
+            print(f"Error: {type(exc).__name__}: {exc}")
     return 1
 
 

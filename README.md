@@ -1,66 +1,67 @@
-# Smart TV Launcher
+# Ad-Free TV Launcher
 
-Eine ruhige, werbefreie Startseite für Smart-TVs: ein Vollbildfoto, ein Glasbereich mit deinen Apps, Konsolen und Live TV. Bedient wird alles mit der normalen Fernbedienung.
+**An ad-free home screen for smart TVs.** A full-screen photo, a glass dock with your apps, game consoles and live TV, and nothing else. It works with the normal remote control and starts with old Samsung Tizen TVs that newer launchers no longer support.
 
-![Startseite mit zwölf Kacheln vor einem Bergsee](docs/images/startseite.png)
+![Home screen with twelve tiles in front of a mountain lake](docs/images/home.png)
 
-> **Stand: frühe Entwicklung.** Am Gerät getestet ist bisher genau ein Fernseher, der Samsung UE43JU6050 von 2015. Alles andere ist geplant oder ungetestet, siehe [DEVICES.md](DEVICES.md).
+> **Status: early development.** So far exactly one TV has been tested, the Samsung UE43JU6050 from 2015 (Tizen 2.3). Everything else is planned or untested, see [DEVICES.md](DEVICES.md).
 
-## Funktionen
+## Features
 
-- Kacheln für Apps, HDMI-Geräte und Live TV: hinzufügen, ausblenden, umbenennen, verschieben
-- Nicht installierte Apps sind automatisch ausgeblendet, die übrigen verteilen sich gleichmäßig auf die Reihen
-- Vier Hintergründe, eigene Bilder, einstellbare Transparenz und Kachelgröße
-- Uhr und Datum, ausblendbar
-- Keine Werbung, keine Datensammlung, keine Verbindung ins Internet, keine Hintergrunddienste
-- Läuft auch auf alten Geräten: ES5, keine Frameworks, vorberechnete Unschärfe
+- Tiles for apps, HDMI devices (PS5, PS4, receiver) and live TV: add, hide, rename, move
+- Apps that are not installed are hidden automatically, the rest spread evenly over the rows
+- Four backgrounds, your own pictures, adjustable transparency and tile size
+- Clock and date, can be hidden
+- English and German, following the system language
+- No ads, no tracking, no internet connection, no background services
+- Runs on old hardware: ES5, no frameworks, blur computed in advance
 
-![Einstellungen mit der Liste der Kacheln](docs/images/einstellungen.png)
+![Settings with the list of tiles](docs/images/settings.png)
 
-Die Kacheln zeigen im öffentlichen Projekt Namen statt Markenlogos. Eigene Logos lassen sich lokal ergänzen, siehe [docs/logos.md](docs/logos.md).
+The public project shows names instead of brand logos. You can add logos locally, see [docs/logos.md](docs/logos.md).
 
-## Unterstützte Geräte
+## Supported TVs
 
-| Plattform | Stand |
+| Platform | Status |
 | --- | --- |
-| Samsung Tizen 2.3 (Baujahr 2015) | Am UE43JU6050 getestet |
-| PC-Browser (Vorschau) | Getestet |
-| Neuere Samsung-Geräte | Geplant |
-| Android TV, Google TV | Geplant |
-| LG webOS | Mögliche spätere Erweiterung |
+| Samsung Tizen 2.3 (2015 models) | Tested on the UE43JU6050 |
+| PC browser (preview) | Tested |
+| Newer Samsung Tizen TVs | Planned |
+| Android TV, Google TV | Planned |
+| LG webOS | Possible later |
 
-## Im Browser ausprobieren
+## Try it in a browser
 
-Benötigt [Node.js](https://nodejs.org) ab Version 22.
+Needs [Node.js](https://nodejs.org) 22 or newer.
 
 ```sh
 npm run build
 ```
 
-Danach `build/browser/index.html` öffnen. Pfeiltasten bewegen den Fokus, Enter öffnet, Esc geht zurück. Die Einstellungen erreicht man mit „Auf“ aus der obersten Reihe. Mit `?alle=1` hinter der Adresse gelten alle zwölf Apps als installiert.
+Then open `build/browser/index.html`. Arrow keys move the focus, Enter opens, Esc goes back. Press Up from the top row to reach the settings. Add `?all=1` to the address to treat all twelve apps as installed, or `?lang=de` for German.
 
-## Auf dem Fernseher installieren
+## Install it on a TV
 
-Bisher nur für Samsung Tizen 2.3: [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md). Fertige Pakete gibt es nicht, weil Samsung jedes Paket an ein persönliches Zertifikat und das einzelne Gerät bindet.
+For now only on Samsung Tizen 2.3: [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md). There are no ready-made packages, because Samsung ties each package to a personal certificate and a single device.
 
-**Vorher wissen:**
+**Good to know first:**
 
-- Der Launcher ist eine App. Samsungs Startbildschirm ersetzt er nicht, und er startet nicht von selbst beim Einschalten.
-- Installation auf eigene Gefahr. Der Launcher ändert keine Systemdateien und braucht kein Root. Entfernen: [RECOVERY.md](RECOVERY.md).
+- The launcher is an app. It does not replace the Samsung home screen or its ads, and it does not start by itself when the TV turns on.
+- Install at your own risk. The launcher changes no system files and needs no root. To remove it, see [RECOVERY.md](RECOVERY.md).
 
-## Dokumentation
+## Documentation
 
-| Datei | Inhalt |
+| File | Content |
 | --- | --- |
-| [PROJECT.md](PROJECT.md) | Ziele, Anforderungen, Entscheidungen |
-| [ROADMAP.md](ROADMAP.md) | Phasen und offene Aufgaben |
-| [DEVICES.md](DEVICES.md) | Getestete Geräte |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Aufbau und Plattformen |
-| [CHANGELOG.md](CHANGELOG.md) | Versionen |
-| [RECOVERY.md](RECOVERY.md) | Entfernen und Fehler beheben |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Mitmachen |
-| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Fremde Bestandteile |
+| [PROJECT.md](PROJECT.md) | Goals, requirements, decisions |
+| [ROADMAP.md](ROADMAP.md) | Phases and open tasks |
+| [DEVICES.md](DEVICES.md) | Tested devices |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Structure and platforms |
+| [CHANGELOG.md](CHANGELOG.md) | Versions |
+| [RECOVERY.md](RECOVERY.md) | Removal and troubleshooting |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Third-party material |
 
-## Lizenz
+## License
 
-[MIT](LICENSE) für den Quellcode. Schrift und Fotos haben eigene Lizenzen, siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Produktnamen gehören ihren Inhabern. Das Projekt steht in keiner Verbindung zu Samsung, Google, LG, Sony oder den genannten Streaming-Diensten.
+[MIT](LICENSE) for the source code. The font and photos have their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names belong to their owners. This project is not affiliated with Samsung, Google, LG, Sony or the streaming services mentioned.

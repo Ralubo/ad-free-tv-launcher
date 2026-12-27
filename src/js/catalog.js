@@ -1,7 +1,7 @@
-/* Bekannte Kacheln in der Standardreihenfolge, für alle Plattformen gleich.
-   Die App-Kennungen stehen in der jeweiligen Plattform unter appIds.
-   match: Rückfall über den Anzeigenamen, wenn keine Kennung passt.
-   art: Name eines Logos aus local/ (siehe docs/logos.md). Ohne Logo zeigt die Kachel den Namen. */
+/* Known tiles in their default order, the same on every platform.
+   App IDs live in the platform's appIds.
+   match: fallback by display name when no ID fits.
+   art: name of a logo from local/ (see docs/logos.md). Without a logo the tile shows its name. */
 window.Launcher = window.Launcher || {};
 
 Launcher.catalog = [
@@ -19,17 +19,17 @@ Launcher.catalog = [
   { key: 'tv', kind: 'tv', name: 'Live TV' }
 ];
 
-// Logos für Apps, die sich zusätzlich hinzufügen lassen
+// Logos for apps that can be added
 Launcher.extraArt = [
   { art: 'dazn', match: /^dazn$/i },
   { art: 'wow', match: /^(wow|sky ticket)$/i },
   { art: 'rakuten', match: /^rakuten ?tv$/i }
 ];
 
-// Mitgelieferte Hintergründe. Eigene aus local/ ergänzt der Build über Launcher.local.
+// Bundled backgrounds. The build adds your own from local/ through Launcher.local.
 Launcher.bundledBackgrounds = [
-  { key: 'bergsee', name: 'Bergsee' },
-  { key: 'wald', name: 'Wald' },
-  { key: 'ozean', name: 'Ozean' },
-  { key: 'verlauf', name: 'Dunkler Verlauf' }
+  { key: 'lake', name: Launcher.text.lake },
+  { key: 'forest', name: Launcher.text.forest },
+  { key: 'ocean', name: Launcher.text.ocean },
+  { key: 'gradient', name: Launcher.text.gradient }
 ];

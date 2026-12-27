@@ -1,26 +1,26 @@
-# Geräte
+# Devices
 
-**Getestet** heißt: auf genau diesem Gerät ausprobiert und das Ergebnis gesehen. **Theoretisch** heißt: laut Dokumentation oder Referenzprojekt möglich, aber von uns nicht ausprobiert. Theoretisches wird nie als unterstützt bezeichnet.
+**Tested** means: tried on exactly this device, with the result seen. **Theoretical** means: possible according to documentation or a reference project, but not tried by us. Theoretical support is never called supported.
 
-## Getestete Fernseher
+## Tested TVs
 
-| Gerät | Jahr | System | Launcher | Bedienung | Apps | HDMI | Live TV | Profil |
+| Device | Year | System | Launcher | Remote | Apps | HDMI | Live TV | Profile |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Samsung UE43JU6050 | 2015 | Tizen 2.3.0 | 0.2.0 | ✅ | ✅ | ✅ HDMI 1 | ✅ | [Profil](devices/samsung-ue43ju6050.md) |
+| Samsung UE43JU6050 | 2015 | Tizen 2.3.0 | 0.2.0 | ✅ | ✅ | ✅ HDMI 1 | ✅ | [Profile](devices/samsung-ue43ju6050.md) |
 
-✅ getestet und in Ordnung · ⚠️ getestet mit Einschränkung · ❌ getestet, geht nicht · – nicht getestet
+✅ tested and working · ⚠️ tested with limitations · ❌ tested, does not work · – not tested
 
-## Theoretisch mögliche Plattformen
+## Theoretically possible platforms
 
-| Plattform | Grundlage der Einschätzung |
+| Platform | Basis |
 | --- | --- |
-| Samsung Tizen 3.0 und neuer | Gleiche Grundtechnik, Glass Home und CleanFrame laufen dort laut deren Projektseiten. Eigene Anbindung nötig |
-| Android TV, Google TV | cleanyourtv ersetzt dort den Startbildschirm. Eigene Anbindung nötig |
-| LG webOS | Web-Apps sind möglich, HDMI-Umschaltung und Startbildschirm nicht untersucht |
+| Samsung Tizen 3.0 and newer | Same base technology, Glass Home and CleanFrame run there according to their project pages. Needs its own platform code |
+| Android TV, Google TV | cleanyourtv replaces the home screen there. Needs its own platform code |
+| LG webOS | Web apps are possible, HDMI switching and home screen not examined |
 
-## Neues Gerät eintragen
+## Add a device
 
-1. [devices/TEMPLATE.md](devices/TEMPLATE.md) kopieren und nach `hersteller-modell.md` benennen.
-2. Nur Beobachtetes als getestet eintragen, mit Datum und Launcher-Version.
-3. Keine Gerätekennung (DUID), Seriennummer, IP- oder Hardwareadresse eintragen.
-4. Zeile in der Tabelle oben ergänzen.
+1. Copy [devices/TEMPLATE.md](devices/TEMPLATE.md) and name it `maker-model.md`.
+2. Mark only what you observed as tested, with date and launcher version.
+3. Leave out device ID (DUID), serial number, IP address and hardware address.
+4. Add a row to the table above.

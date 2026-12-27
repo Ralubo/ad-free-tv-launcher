@@ -1,75 +1,78 @@
-# Architektur
+# Architecture
 
-## Aufbau
+## Structure
 
 ```
-src/                 Gemeinsame Oberfläche, für alle Plattformen gleich
-  js/catalog.js        Bekannte Kacheln, Hintergründe
-  js/store.js          Einstellungen, Zusammenführung mit den installierten Apps
-  js/home.js           Uhr, Glasbereich, Kacheln, Fokus
-  js/settings.js       Einstellungsseiten
-  js/wallpaper.js      Hintergründe, eigene Bilder, Unschärfe
-  js/main.js           Start und Tastenbelegung
-platforms/<name>/    Anbindung an ein System
-  platform.js          Apps, Quellen, Beenden
-  config.xml, icon.png Paketbeschreibung (Tizen)
-devices/             Geräteprofile
-assets/              Originale der mitgelieferten Bilder
-local/               Eigene Logos, Bilder und Einstellungen, nie im Repository
-tools/               Build, Paketierung, Bildaufbereitung, Diagnose
-tests/               Automatische Tests
+src/                 Shared interface, the same for every platform
+  js/text.js           All texts in English and German
+  js/catalog.js        Known tiles, backgrounds
+  js/store.js          Settings, merged with the installed apps
+  js/home.js           Clock, dock, tiles, focus
+  js/settings.js       Settings pages
+  js/wallpaper.js      Backgrounds, own pictures, blur
+  js/main.js           Startup and key mapping
+platforms/<name>/    Connection to one system
+  platform.js          Apps, sources, exit
+  config.xml, icon.png Package description (Tizen)
+devices/             Device profiles
+assets/              Originals of the bundled pictures
+local/               Your own logos, pictures and settings, never in the repository
+tools/               Build, packaging, picture preparation, diagnostics
+tests/               Automated tests
 ```
 
-`tools/build.js` kopiert `src/`, legt die gewählte Plattform als `js/platform.js` dazu und erzeugt `js/local.js` mit Version und lokalen Extras. Das Ergebnis in `build/<name>/` ist eine fertige Web-App ohne Abhängigkeiten.
+`tools/build.js` copies `src/`, adds the chosen platform as `js/platform.js` and generates `js/local.js` with the version and local extras. The result in `build/<name>/` is a finished web app without dependencies.
 
-## Schnittstelle einer Plattform
+## Platform interface
 
-`platform.js` setzt `Launcher.platform` auf ein Objekt:
+`platform.js` sets `Launcher.platform` to an object:
 
-| Eigenschaft | Bedeutung |
+| Property | Meaning |
 | --- | --- |
-| `name` | Kurzname |
-| `appIds` | Kennungen je Katalogeintrag, zum Beispiel `{ netflix: ['…'] }`. Ohne Treffer zählt der App-Name |
-| `getApps(done)` | Installierte Apps: `done([{ id, name, icon, listed }])`. `listed: false` wird nicht zum Hinzufügen angeboten |
-| `launchApp(app, done)` | Öffnet eine App. `done(null)` bei Erfolg, sonst `done('Meldung')` |
-| `openInput(type, port, done)` | Schaltet auf `'HDMI'` mit Anschlussnummer oder auf `'TV'` |
-| `exit()` | Beendet den Launcher |
-| `pickImage(done)` | Optional: Bild auswählen, `done(url, name)` |
-| `fitToWindow` | Optional: Oberfläche an die Fenstergröße anpassen |
+| `name` | Short name |
+| `appIds` | IDs per catalog entry, for example `{ netflix: ['…'] }`. Without a match the app name counts |
+| `getApps(done)` | Installed apps: `done([{ id, name, icon, listed }])`. `listed: false` is not offered for adding |
+| `launchApp(app, done)` | Opens an app. `done(null)` on success, otherwise `done('message')` |
+| `openInput(type, port, done)` | Switches to `'HDMI'` with a port number or to `'TV'` |
+| `exit()` | Closes the launcher |
+| `pickImage(done)` | Optional: choose a picture, `done(url, name)` |
+| `fitToWindow` | Optional: scale the interface to the window size |
 
-Der gemeinsame Teil kennt keine Systemfunktionen. `tizen.*`, Android- oder webOS-Aufrufe stehen ausschließlich in `platforms/`.
+The shared part knows no system functions. Calls to `tizen.*`, Android or webOS belong in `platforms/` only.
 
-## Plattformen im Vergleich
+## Platforms compared
 
-| | Tizen Legacy (2.3) | Tizen neu | Android TV, Google TV | webOS |
+| | Tizen Legacy (2.3) | Newer Tizen | Android TV, Google TV | webOS |
 | --- | --- | --- | --- | --- |
-| Stand | Umgesetzt, getestet | Geplant | Geplant | Idee |
-| Oberfläche | Web-App | Web-App | Web-App in nativer Hülle | Web-App |
-| App-Start | Lokale Schnittstelle, Port 8001 | `tizen.application` | Intent | Offen |
-| HDMI | `tvwindow.setSource`, dann beenden | `tvwindow.setSource`, danach TV-App | TV Input Framework, je nach Hersteller | Offen |
-| Installation | SDB, Samsung-Zertifikat | SDB, Samsung-Zertifikat | ADB | Offen |
-| Startbildschirm ersetzen | Nicht möglich | Nur mit Systemeingriff, abgelehnt | Vorgesehen | Offen |
+| Status | Implemented, tested | Planned | Planned | Idea |
+| Interface | Web app | Web app | Web app in a native shell | Web app |
+| App launch | Local API, port 8001 | `tizen.application` | Intent | Open |
+| HDMI | `tvwindow.setSource`, then exit | `tvwindow.setSource`, then the TV app | TV Input Framework, depends on the maker | Open |
+| Installation | SDB, Samsung certificate | SDB, Samsung certificate | ADB | Open |
+| Replace the home screen | Not possible | Only by changing the system, rejected | Intended | Open |
 
-Nur die Spalte Tizen Legacy beruht auf eigenen Tests. Android TV und Google TV teilen sich eine Umsetzung, weil Google TV auf Android TV aufbaut.
+Only the Tizen Legacy column is based on our own tests. Android TV and Google TV share one implementation because Google TV is built on Android TV.
 
-## Technische Regeln
+## Technical rules
 
-- `src/` und `platforms/tizen-legacy/` bleiben ES5. CSS ohne Grid, `gap`, Variablen und `backdrop-filter`, mit `-webkit-`-Präfixen.
-- Unschärfe entsteht vorab als Bild mit 480 × 270 Pixeln und wird vergrößert.
-- Bewegte Bilder tragen ihre Rundung selbst, siehe [Geräteprofil](devices/samsung-ue43ju6050.md).
-- Gespeichert wird im `localStorage` unter `launcher.v1`, eigene Bilder unter `launcher.images`. Gespeicherte Daten müssen nach Aktualisierungen lesbar bleiben.
-- Einziger Zeitgeber ist die Uhr, einmal pro Minute.
-- Einzige Netzwerkverbindung ist die zum Fernseher selbst (`127.0.0.1:8001`).
+- `src/` and `platforms/tizen-legacy/` stay ES5. CSS without grid, `gap`, variables or `backdrop-filter`, with `-webkit-` prefixes.
+- Every visible text lives in `src/js/text.js`, in all languages.
+- Blur is made in advance as a 480 × 270 picture and scaled up.
+- Moving pictures carry their own rounded corners, see the [device profile](devices/samsung-ue43ju6050.md).
+- Data is stored in `localStorage` under `launcher.v1`, own pictures under `launcher.images`. Stored data must stay readable after updates.
+- The clock is the only timer, once a minute.
+- The only network connection goes to the TV itself (`127.0.0.1:8001`).
 
 ## Tests
 
-| Datei | Prüft |
+| File | Checks |
 | --- | --- |
-| `compat.test.js` | Sprachumfang und CSS für Tizen 2.3 |
-| `store.test.js` | Einstellungen und Kacheln |
-| `platform-tizen-legacy.test.js` | Anbindung an einer Nachbildung |
-| `ui.test.js` | Bedienung per Tastatur in Chrome oder Edge |
-| `build.test.js` | Wiederholbarer Build, Versionsnummer |
-| `repository.test.js` | Private Daten, Schlüssel, Quellenangaben, Links |
+| `compat.test.js` | Language features and CSS for Tizen 2.3 |
+| `text.test.js` | Languages complete, no missing or unused texts |
+| `store.test.js` | Settings and tiles |
+| `platform-tizen-legacy.test.js` | Platform code against an imitated API |
+| `ui.test.js` | Keyboard operation in Chrome or Edge |
+| `build.test.js` | Repeatable build, version number |
+| `repository.test.js` | Private data, keys, sources, links |
 
-Kein automatischer Test ersetzt den Test am Gerät. Der eckige Rand in 0.1.0 war zum Beispiel nur am Fernseher zu sehen.
+No automated test replaces a test on a TV. The square corners in 0.1.0, for example, were only visible on the device.

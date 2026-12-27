@@ -1,4 +1,4 @@
-/* Hintergründe: mitgelieferte Bilder, Bilder aus local/ und auf dem Gerät hinzugefügte. Die Unschärfe liegt immer als fertiges kleines Bild vor. */
+/* Backgrounds: bundled pictures, pictures from local/ and those added on the device. The blur is always a small picture made in advance. */
 (function (L) {
   'use strict';
 
@@ -43,7 +43,7 @@
     image.src = item.full;
   }
 
-  // Schneidet auf Zielgröße zu wie „background-size: cover“
+  // Crops to the target size like "background-size: cover"
   function draw(source, width, height) {
     var canvas = document.createElement('canvas');
     var scale = Math.max(width / source.width, height / source.height);
@@ -55,7 +55,7 @@
   }
 
   function blurPass(input, output, width, height, radius) {
-    // Mittelwert je Zeile, Ergebnis gedreht ablegen: zwei Durchläufe ergeben beide Richtungen
+    // Average along each row, store the result rotated: two passes cover both directions
     var x, y, k, c, sum;
     var span = radius * 2 + 1;
     for (y = 0; y < height; y += 1) {
@@ -88,17 +88,17 @@
 
   function add(url, name, done) {
     var image = new Image();
-    image.onerror = function () { done('Dieses Bild lässt sich nicht lesen.'); };
+    image.onerror = function () { done(L.text.imageUnreadable); };
     image.onload = function () {
       var full = draw(image, 1920, 1080);
       var images = own();
       var item = {
-        key: 'own-' + Date.now(), name: name || 'Eigenes Bild',
+        key: 'own-' + Date.now(), name: name || L.text.ownImage,
         full: full.toDataURL('image/jpeg', 0.8), blur: blurred(full).toDataURL('image/jpeg', 0.86), thumb: draw(full, 320, 180).toDataURL('image/jpeg', 0.8)
       };
       images.push(item);
       try { localStorage.setItem(LIST, JSON.stringify(images)); } catch (err) {
-        done('Der Speicher ist voll. Entferne zuerst ein eigenes Bild.');
+        done(L.text.storageFull);
         return;
       }
       L.store.set('background', item.key);

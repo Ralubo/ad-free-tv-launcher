@@ -1,15 +1,15 @@
-/* Einstellungen als Seitenleiste. Jede Seite liefert Titel und Zeilen, der Rest ist gemeinsame Bedienung. */
+/* Settings side panel. Each page provides a title and rows, everything else is shared. */
 (function (L) {
   'use strict';
 
   var ROW = 90;
   var VISIBLE = 8;
-  var stack = [];      // offene Seiten: { build, index, first }
-  var page = null;     // aufgebaute oberste Seite
+  var stack = [];      // open pages: { build, index, first }
+  var page = null;     // top page as built
   var nodes = [];
-  var moving = null;   // Schlüssel der Kachel, die gerade verschoben wird
-  var input = null;    // offenes Eingabefeld beim Umbenennen
-  var renaming = null; // Schlüssel der Kachel dazu
+  var moving = null;   // key of the tile being moved
+  var input = null;    // open text field while renaming
+  var renaming = null; // key of the tile being renamed
 
   function top() { return stack[stack.length - 1]; }
 
@@ -23,11 +23,11 @@
     if (stack.length) { render(); } else { close(); }
   }
 
-  /* ---------- Seiten ---------- */
+  /* ---------- Pages ---------- */
 
-  function onOff(on) { return on ? 'An' : 'Aus'; }
+  function onOff(on) { return on ? L.text.on : L.text.off; }
 
-  // Zeile, deren Wert sich mit Links und Rechts ändern lässt
+  // Row whose value changes with left and right
   function choice(label, hint, options, index, pick) {
     function step(by) {
       var next = index + by;
@@ -46,84 +46,84 @@
     var sizes = L.store.sizes;
     var hasTvIcons = L.store.apps().some(function (app) { return app.icon; });
     var rows = [
-      { label: 'Kacheln', value: '›', hint: 'Hinzufügen, ausblenden, umbenennen und verschieben', ok: function () { go(tilesPage); } },
-      { label: 'Hintergrund', value: L.wallpaper.find(L.store.get('background')).name + '  ›', hint: 'Bild für den gesamten Bildschirm wählen', ok: function () { go(backgroundPage); } },
-      choice('Transparenz', 'Wie stark der Hintergrund durch das Glas scheint', levels.map(function (n) { return n + ' %'; }),
+      { label: L.text.tiles, value: '›', hint: L.text.tilesHint, ok: function () { go(tilesPage); } },
+      { label: L.text.background, value: L.wallpaper.find(L.store.get('background')).name + '  ›', hint: L.text.backgroundHint, ok: function () { go(backgroundPage); } },
+      choice(L.text.transparency, L.text.transparencyHint, levels.map(function (n) { return n + ' %'; }),
         Math.max(0, levels.indexOf(L.store.get('transparency'))), function (i) { L.store.set('transparency', levels[i]); }),
-      choice('Kachelgröße', 'Höchstens sechs Kacheln pro Reihe', sizes.map(function (size) { return size.name; }),
+      choice(L.text.tileSize, L.text.tileSizeHint, sizes.map(function (size) { return size.name; }),
         sizes.indexOf(L.store.size()), function (i) { L.store.set('size', sizes[i].key); }),
-      { label: 'Uhr und Datum', value: onOff(L.store.get('clock')), hint: 'Anzeige oben links', ok: function () { L.store.set('clock', !L.store.get('clock')); render(); } }
+      { label: L.text.clock, value: onOff(L.store.get('clock')), hint: L.text.clockHint, ok: function () { L.store.set('clock', !L.store.get('clock')); render(); } }
     ];
     if (hasTvIcons) {
       rows.push({
-        label: 'App-Logos', value: L.store.get('logos') === 'tv' ? 'Vom Fernseher' : 'Mitgeliefert', hint: 'Symbole der installierten Apps oder die Logos des Launchers',
-        ok: function () { L.store.set('logos', L.store.get('logos') === 'tv' ? 'eigen' : 'tv'); render(); }
+        label: L.text.logos, value: L.store.get('logos') === 'tv' ? L.text.logosTv : L.text.logosBundled, hint: L.text.logosHint,
+        ok: function () { L.store.set('logos', L.store.get('logos') === 'tv' ? 'bundled' : 'tv'); render(); }
       });
     }
-    rows.push({ label: 'Zurücksetzen', value: '›', hint: 'Kacheln und Darstellung auf den Anfangszustand setzen', ok: function () { go(resetPage); } });
-    return { title: 'Einstellungen', rows: rows };
+    rows.push({ label: L.text.reset, value: '›', hint: L.text.resetHint, ok: function () { go(resetPage); } });
+    return { title: L.text.settings, rows: rows };
   }
 
   function resetPage() {
     return {
-      title: 'Zurücksetzen?',
+      title: L.text.resetTitle,
       rows: [
-        { label: 'Abbrechen', hint: 'Alles bleibt, wie es ist', ok: back },
-        { label: 'Alles zurücksetzen', hint: 'Eigene Hintergrundbilder bleiben gespeichert', ok: function () { L.store.reset(); L.wallpaper.apply(); back(); L.toast('Der Anfangszustand ist wiederhergestellt.'); } }
+        { label: L.text.cancel, hint: L.text.cancelHint, ok: back },
+        { label: L.text.resetAll, hint: L.text.resetAllHint, ok: function () { L.store.reset(); L.wallpaper.apply(); back(); L.toast(L.text.resetDone); } }
       ]
     };
   }
 
   function stateOf(tile) {
-    if (!tile.available) { return tile.visible ? 'Sichtbar, nicht installiert' : 'Nicht installiert'; }
-    return tile.visible ? 'Sichtbar' : 'Ausgeblendet';
+    if (!tile.available) { return tile.visible ? L.text.visibleNotInstalled : L.text.notInstalled; }
+    return tile.visible ? L.text.visible : L.text.hidden;
   }
 
   function tilesPage() {
     var rows = L.store.tiles().map(function (tile) {
       return {
         key: tile.key, label: tile.name, value: tile.key === moving ? '▲ ▼' : stateOf(tile), tile: tile,
-        hint: tile.key === moving ? 'Mit Auf und Ab verschieben, OK zum Ablegen' : 'OK öffnet die Optionen dieser Kachel',
+        hint: tile.key === moving ? L.text.moveHint : L.text.tileHint,
         ok: function () { go(function () { return tilePage(tile.key); }); }
       };
     });
     rows.unshift(
-      { label: 'App hinzufügen', value: '›', hint: 'Installierte Apps, die noch keine Kachel haben', ok: function () { go(appsPage); } },
-      { label: 'HDMI-Quelle hinzufügen', value: '›', hint: 'Zum Beispiel für einen Receiver oder Blu-ray-Player', ok: function () { go(hdmiPage); } }
+      { label: L.text.addApp, value: '›', hint: L.text.addAppHint, ok: function () { go(appsPage); } },
+      { label: L.text.addHdmi, value: '›', hint: L.text.addHdmiHint, ok: function () { go(hdmiPage); } }
     );
-    return { title: 'Kacheln', rows: rows };
+    return { title: L.text.tiles, rows: rows };
   }
 
   function tilePage(key) {
     var tile = L.store.tile(key);
     var ports = [1, 2, 3, 4];
     var rows = [
-      { label: tile.visible ? 'Ausblenden' : 'Einblenden', hint: tile.available ? 'Die Kachel bleibt in den Einstellungen erhalten' : 'Diese App wurde auf dem Gerät nicht gefunden', ok: function () { L.store.show(key, !tile.visible); render(); } },
-      { label: 'Umbenennen', hint: 'Leer lassen für den ursprünglichen Namen', ok: function () { rename(tile); } },
-      { label: 'Verschieben', hint: 'Reihenfolge auf der Startseite ändern', ok: function () { moving = key; back(); focusKey(key); } }
+      { label: tile.visible ? L.text.hide : L.text.show, hint: tile.available ? L.text.hideHint : L.text.notFoundHint, ok: function () { L.store.show(key, !tile.visible); render(); } },
+      { label: L.text.rename, hint: L.text.renameHint, ok: function () { rename(tile); } },
+      { label: L.text.move, hint: L.text.moveTileHint, ok: function () { moving = key; back(); focusKey(key); } }
     ];
     if (tile.kind === 'hdmi') {
-      rows.push(choice('Anschluss', 'HDMI-Buchse, an der das Gerät steckt', ports.map(function (n) { return 'HDMI ' + n; }), tile.port - 1, function (i) { L.store.setPort(key, ports[i]); }));
+      rows.push(choice(L.text.port, L.text.portHint, ports.map(function (n) { return 'HDMI ' + n; }), tile.port - 1, function (i) { L.store.setPort(key, ports[i]); }));
     }
     if (tile.removable) {
-      rows.push({ label: 'Entfernen', hint: 'Löscht nur die Kachel, nicht die App', ok: function () { L.store.remove(key); back(); } });
+      rows.push({ label: L.text.remove, hint: L.text.removeHint, ok: function () { L.store.remove(key); back(); } });
     }
     return { title: tile.name, rows: rows };
   }
 
   function appsPage() {
     var rows = L.store.addableApps().map(function (app) {
-      return { label: app.name, hint: 'OK legt eine Kachel am Ende an', ok: function () { L.store.addApp(app); back(); focusKey('app:' + app.id); } };
+      return { label: app.name, hint: L.text.appHint, ok: function () { L.store.addApp(app); back(); focusKey('app:' + app.id); } };
     });
-    if (!rows.length) { rows = [{ label: 'Alle Apps haben schon eine Kachel', hint: '', ok: back }]; }
-    return { title: 'App hinzufügen', rows: rows };
+    if (!rows.length) { rows = [{ label: L.text.noMoreApps, hint: '', ok: back }]; }
+    return { title: L.text.addApp, rows: rows };
   }
 
   function hdmiPage() {
     return {
-      title: 'HDMI-Quelle hinzufügen',
+      title: L.text.addHdmi,
       rows: [1, 2, 3, 4].map(function (port) {
-        return { label: 'HDMI ' + port, hint: 'Den Namen kannst du danach ändern', ok: function () { var key = L.store.addHdmi(port); back(); focusKey(key); } };
+        return { label: 'HDMI ' + port, hint: L.text.hdmiHint, ok: function () { var key = L.store.addHdmi(port); back(); focusKey(key); } };
       })
     };
   }
@@ -132,27 +132,27 @@
     var active = L.wallpaper.find(L.store.get('background'));
     var rows = L.wallpaper.list().map(function (item) {
       return {
-        label: item.name, thumb: item.thumb, value: item.key === active.key ? 'Aktiv' : '', hint: 'OK übernimmt dieses Bild',
+        label: item.name, thumb: item.thumb, value: item.key === active.key ? L.text.active : '', hint: L.text.useImage,
         ok: function () { L.store.set('background', item.key); L.wallpaper.apply(); render(); }
       };
     });
     if (L.platform.pickImage) {
       rows.push({
-        label: 'Eigenes Bild hinzufügen', value: '›', hint: 'Wird auf 1920 × 1080 zugeschnitten',
+        label: L.text.addImage, value: '›', hint: L.text.addImageHint,
         ok: function () {
           L.platform.pickImage(function (url, name) {
-            L.wallpaper.add(url, name, function (error) { L.toast(error || 'Das Bild ist hinzugefügt.'); if (stack.length) { render(); } });
+            L.wallpaper.add(url, name, function (error) { L.toast(error || L.text.imageAdded); if (stack.length) { render(); } });
           });
         }
       });
     }
     if (active.own) {
-      rows.push({ label: 'Aktives eigenes Bild entfernen', hint: active.name, ok: function () { L.wallpaper.remove(active.key); render(); } });
+      rows.push({ label: L.text.removeImage, hint: active.name, ok: function () { L.wallpaper.remove(active.key); render(); } });
     }
-    return { title: 'Hintergrund', rows: rows };
+    return { title: L.text.background, rows: rows };
   }
 
-  /* ---------- Umbenennen ---------- */
+  /* ---------- Renaming ---------- */
 
   function rename(tile) {
     var label = nodes[top().index].querySelector('.line-label');
@@ -163,7 +163,7 @@
     input.value = tile.name;
     label.textContent = '';
     label.appendChild(input);
-    L.$('panel-hint').textContent = 'OK speichert, Zurück bricht ab';
+    L.$('panel-hint').textContent = L.text.renameKeys;
     input.focus();
     input.select();
   }
@@ -176,7 +176,7 @@
     render();
   }
 
-  /* ---------- Darstellung ---------- */
+  /* ---------- Rendering ---------- */
 
   function line(row) {
     var node = L.el('div', 'line');
@@ -238,7 +238,7 @@
     render();
   }
 
-  /* ---------- Bedienung ---------- */
+  /* ---------- Keys ---------- */
 
   function key(action) {
     var index = top().index;

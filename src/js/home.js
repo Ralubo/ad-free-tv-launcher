@@ -1,4 +1,4 @@
-/* Startseite: Uhr, Einstellungsknopf und Dock mit den Kacheln */
+/* Home screen: clock, settings button and the dock with its tiles */
 (function (L) {
   'use strict';
 
@@ -8,34 +8,32 @@
   var PAD_TOP = 34;
   var PAD_BOTTOM = 20;
   var NAME_SPACE = 70;
-  var DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
   var tiles = [];
   var nodes = [];
-  var rows = [];       // je Zeile die Indizes ihrer Kacheln
-  var focus = 0;       // Index der Kachel, -1 für den Einstellungsknopf
-  var column = 0;      // gemerkte waagerechte Position für Auf und Ab
+  var rows = [];       // tile indexes of each row
+  var focus = 0;       // tile index, -1 for the settings button
+  var column = 0;      // remembered horizontal position for up and down
   var firstRow = 0;
   var clockTimer = null;
   var busy = false;
 
-  /* ---------- Uhr ---------- */
+  /* ---------- Clock ---------- */
 
   function tick() {
     var now = new Date();
     function two(n) { return (n < 10 ? '0' : '') + n; }
     L.$('time').textContent = two(now.getHours()) + ':' + two(now.getMinutes());
-    L.$('date').textContent = DAYS[now.getDay()] + ', ' + now.getDate() + '. ' + MONTHS[now.getMonth()];
+    L.$('date').textContent = L.fill(L.text.date, L.text.days[now.getDay()], now.getDate(), L.text.months[now.getMonth()]);
     clearTimeout(clockTimer);
     if (L.store.get('clock') && !document.hidden && !document.webkitHidden) {
       clockTimer = setTimeout(tick, 60050 - (now.getSeconds() * 1000 + now.getMilliseconds()));
     }
   }
 
-  /* ---------- Kacheln ---------- */
+  /* ---------- Tiles ---------- */
 
-  // Inhalt einer Kachel, auch für die kleinen Bilder in den Einstellungen
+  // Content of a tile, also used for the small pictures in the settings
   function face(tile, parent) {
     var image;
     var tvIcon = tile.app && tile.app.icon && L.store.get('logos') === 'tv';
@@ -109,16 +107,17 @@
     L.$('dock-blur').style.backgroundPosition = -left + 'px ' + -(1080 - 80 - height) + 'px';
     L.$('dock-blur').style.opacity = 1 - transparency * transparency * 0.85;
     L.$('dock-tint').style.opacity = 0.56 - transparency * 0.46;
+    L.$('dock-empty').textContent = L.text.dockEmpty;
     L.$('dock-empty').style.display = tiles.length ? 'none' : 'block';
     L.$('clock').style.display = L.store.get('clock') ? 'block' : 'none';
     tick();
 
-    // Der Fokus bleibt auf derselben Kachel, auch wenn sie verschoben wurde
+    // Focus stays on the same tile even after it was moved
     tiles.forEach(function (tile, index) { if (tile.key === focused) { focus = index; } });
     setFocus(tiles.length ? L.clamp(focus, -1, tiles.length - 1) : -1);
   }
 
-  // Verteilt die Kacheln gleichmäßig auf so wenige Reihen wie nötig, der Rest kommt nach unten: 7 = 3 + 4, 8 = 4 + 4
+  // Spreads the tiles evenly over as few rows as possible, extras go to the bottom: 7 = 3 + 4, 8 = 4 + 4
   function arrange(count) {
     var total = Math.ceil(count / COLUMNS);
     var result = [];
@@ -138,7 +137,7 @@
     return row;
   }
 
-  // Mitte einer Kachel in Kachelbreiten, gemessen ab der Bildschirmmitte
+  // Center of a tile in tile widths, measured from the center of the screen
   function centerOf(index) {
     var list = rows[rowOf(index)];
     return index - list[0] - (list.length - 1) / 2;
@@ -164,7 +163,7 @@
     });
   }
 
-  /* ---------- Aktionen ---------- */
+  /* ---------- Actions ---------- */
 
   function open() {
     var tile = tiles[focus];
@@ -174,7 +173,7 @@
     }
     if (focus < 0) { L.settings.open(); return; }
     if (busy) { return; }
-    if (!tile.available) { L.toast(tile.name + ' ist auf diesem Gerät nicht installiert.'); return; }
+    if (!tile.available) { L.toast(L.fill(L.text.notInstalledHere, tile.name)); return; }
     busy = true;
     if (tile.kind === 'app') { L.platform.launchApp(tile.app, done); } else { L.platform.openInput(tile.kind === 'tv' ? 'TV' : 'HDMI', tile.port, done); }
   }

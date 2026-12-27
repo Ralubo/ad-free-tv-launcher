@@ -1,4 +1,4 @@
-/* Kleine Helfer. Gesamter Code in ES5, weil Tizen 2.3 kein neueres JavaScript kennt. */
+/* Small helpers. All code is ES5 because Tizen 2.3 does not understand newer JavaScript. */
 window.Launcher = window.Launcher || {};
 
 (function (L) {
@@ -32,8 +32,8 @@ window.Launcher = window.Launcher || {};
 
   L.clamp = function (value, min, max) { return Math.max(min, Math.min(max, value)); };
 
-  // Browser melden auch bei ruhendem Zeiger Bewegungen, wenn sich darunter etwas ändert.
-  // Nur eine echte Bewegung darf den Fokus der Tastatur übernehmen.
+  // Browsers report movement for a resting pointer when something changes underneath it.
+  // Only a real movement may take the focus away from the keyboard.
   var pointer = null;
   L.onPointer = function (node, action) {
     node.addEventListener('mousemove', function (event) {
@@ -51,7 +51,7 @@ window.Launcher = window.Launcher || {};
     toastTimer = setTimeout(function () { node.classList.remove('on'); }, 3600);
   };
 
-  // Eigene, neutrale Symbole für Eingänge ohne Marke
+  // Our own neutral symbols for inputs without a brand
   L.glyphs = {
     tv: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="11" width="32" height="21" rx="3.5"/><path d="M13 4l7 7 7-7M14 37h12"/></svg>',
     hdmi: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 13h32v9l-5 6H9l-5-6z"/><path d="M12 19.500h16"/></svg>'

@@ -1,20 +1,20 @@
-# Android TV und Google TV (geplant)
+# Android TV and Google TV (planned)
 
-**Nichts davon ist umgesetzt oder getestet.** Beide Systeme bekommen dieselbe Umsetzung.
+**None of this is implemented or tested.** Both systems get the same implementation.
 
-## Vorgesehener Aufbau
+## Intended structure
 
-- Kleine native App, die `src/` in einer WebView zeigt
-- Brücke für `getApps`, `launchApp` und `openInput` nach [ARCHITECTURE.md](../../ARCHITECTURE.md)
-- App-Liste und App-Start über den Android-Paketmanager
-- HDMI über das TV Input Framework. Ob es geht, hängt vom Hersteller ab. Bei Sticks und Boxen gibt es keine HDMI-Eingänge
+- Small native app that shows `src/` in a WebView
+- Bridge for `getApps`, `launchApp` and `openInput` as described in [ARCHITECTURE.md](../../ARCHITECTURE.md)
+- App list and app launch through the Android package manager
+- HDMI through the TV Input Framework. Whether it works depends on the maker. Sticks and boxes have no HDMI inputs
 
-## Startbildschirm
+## Home screen
 
-Android sieht andere Startbildschirme vor. cleanyourtv richtet seinen Launcher mit `cmd package set-home-activity` ein. Laut dessen Gerätelisten klappt das nicht auf jedem Modell gleich, deshalb kommt der Rückweg vor der Umsetzung in [RECOVERY.md](../../RECOVERY.md).
+Android allows other home screens. cleanyourtv sets its launcher with `cmd package set-home-activity`. According to its device lists this does not work the same way on every model, so the way back is written into [RECOVERY.md](../../RECOVERY.md) before implementation.
 
-## Zu klären
+## To be clarified
 
-- Mindestversion von Android
-- Leistung der WebView auf günstigen Geräten
-- Testgerät
+- Minimum Android version
+- WebView performance on cheap devices
+- Test device

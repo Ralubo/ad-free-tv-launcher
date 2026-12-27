@@ -1,43 +1,57 @@
-# Änderungen
+# Changelog
 
-Aufbau nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionsnummern nach [Semantic Versioning](https://semver.org/lang/de/). Vor 1.0.0 kann sich alles noch ändern.
+Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
+
+## [0.3.0] - 2026-12-27
+
+Not installed on any TV yet. Tested in a browser and against an imitated Tizen API.
+
+### Added
+
+- Interface in English and German, following the system language
+
+### Changed
+
+- The project is now called Ad-Free TV Launcher
+- Documentation, code comments, tools and tests are in English
+- Existing settings are carried over
 
 ## [0.2.0] - 2026-12-27
 
-Installiert und bestätigt auf dem Samsung UE43JU6050.
+Installed and confirmed on the Samsung UE43JU6050.
 
-### Neu
+### Added
 
-- Projektstruktur mit gemeinsamem Teil (`src/`) und getrennten Plattformen (`platforms/`)
-- Build ohne Zusatzpakete, automatische Tests, Schutz vor privaten Daten
-- Geräteprofile und vollständige Dokumentation
-- Kacheln ohne Logo zeigen den Namen oder ein eigenes Symbol
+- Project structure with a shared part (`src/`) and separate platforms (`platforms/`)
+- Build without extra packages, automated tests, protection against private data
+- Device profiles and full documentation
+- Tiles without a logo show their name or a symbol of our own
 
-### Geändert
+### Changed
 
-- Markenlogos liegen nur noch lokal
-- `tools/sdb_probe.py` verbirgt die Gerätekennung
+- Brand logos are only kept locally
+- `tools/sdb_probe.py` hides the device ID
 
-### Behoben
+### Fixed
 
-- Neue Standardkacheln aus späteren Versionen fehlten bei vorhandenen Einstellungen
-- Fehlende Logodatei führte zu endlosen Ladeversuchen
+- New default tiles from later versions were missing when settings already existed
+- A missing logo file caused endless loading attempts
 
 ## [0.1.1] - 2026-12-27
 
-Installiert und bestätigt auf dem Samsung UE43JU6050.
+Installed and confirmed on the Samsung UE43JU6050.
 
-### Geändert
+### Changed
 
-- Kacheln verteilen sich gleichmäßig auf die Reihen
-- Lichtreflexion wird eingeblendet statt über die Kachel zu wandern
+- Tiles spread evenly over the rows
+- The light reflection fades in instead of moving across the tile
 
-### Behoben
+### Fixed
 
-- Ecken der Kacheln wurden beim Bewegen kurz eckig
+- Tile corners briefly turned square during movement
 
 ## [0.1.0] - 2026-12-27
 
-Erste Version mit Startseite, Einstellungen und Hintergründen. Installiert auf dem Samsung UE43JU6050.
+First version with home screen, settings and backgrounds. Installed on the Samsung UE43JU6050.
 
-Versionen vor 0.2.0 entstanden vor der Einrichtung von Git und haben deshalb keinen eigenen Commit.
+Versions before 0.2.0 were made before Git was set up and therefore have no commit of their own.

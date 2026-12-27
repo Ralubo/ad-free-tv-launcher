@@ -1,13 +1,19 @@
-/* Einstellungen und Kacheln. Gespeichert wird nur, was vom Standard abweichen kann. */
+/* Settings and tiles. Only what can differ from the default is saved. */
 (function (L) {
   'use strict';
 
   var KEY = 'launcher.v1';
   var SIZES = [
-    { key: 'klein', name: 'Klein', w: 192, h: 108 },
-    { key: 'mittel', name: 'Mittel', w: 224, h: 126 },
-    { key: 'gross', name: 'Groß', w: 256, h: 144 }
+    { key: 'small', name: L.text.small, w: 192, h: 108 },
+    { key: 'medium', name: L.text.medium, w: 224, h: 126 },
+    { key: 'large', name: L.text.large, w: 256, h: 144 }
   ];
+  // Values saved by versions before 0.3.0
+  var RENAMED = {
+    background: { bergsee: 'lake', wald: 'forest', ozean: 'ocean', verlauf: 'gradient' },
+    size: { klein: 'small', mittel: 'medium', gross: 'large' },
+    logos: { eigen: 'bundled' }
+  };
   var state = null;
   var apps = [];
 
@@ -18,12 +24,12 @@
   function defaults() {
     return {
       tiles: L.catalog.map(function (entry) { return { key: entry.key }; }),
-      background: 'bergsee', transparency: 40, size: 'gross', clock: true, logos: 'tv'
+      background: 'lake', transparency: 40, size: 'large', clock: true, logos: 'tv'
     };
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { L.toast('Die Einstellung konnte nicht gespeichert werden.'); }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { L.toast(L.text.saveFailed); }
   }
 
   function load() {
@@ -35,8 +41,9 @@
     Object.keys(base).forEach(function (name) {
       if (typeof saved[name] === typeof base[name]) { state[name] = saved[name]; }
     });
+    Object.keys(RENAMED).forEach(function (name) { state[name] = RENAMED[name][state[name]] || state[name]; });
     state.tiles = saved.tiles.filter(function (tile) { return tile && tile.key && (tile.kind || known(tile.key)); });
-    // Kacheln, die eine neue Version mitbringt, hinten anfügen
+    // Append tiles that a newer version introduces
     defaults().tiles.forEach(function (tile) {
       if (indexOfKey(tile.key) < 0) { state.tiles.push(tile); }
     });
@@ -60,7 +67,7 @@
     return L.find(apps, function (app) { return app.id === id; });
   }
 
-  // Führt Katalog, gespeicherte Änderungen und installierte Apps zu einer Kachel zusammen
+  // Merges catalog, saved changes and installed apps into one tile
   function resolve(tile) {
     var entry = known(tile.key) || tile;
     var kind = entry.kind;
@@ -116,7 +123,7 @@
     setPort: function (key, port) { change(function () { tileOf(key).port = port; }); },
     remove: function (key) { change(function () { state.tiles.splice(indexOfKey(key), 1); }); },
 
-    // Apps, für die es noch keine Kachel gibt
+    // Apps that have no tile yet
     addableApps: function () {
       var used = state.tiles.map(resolve).map(function (tile) { return tile.app && tile.app.id; });
       return apps.filter(function (app) { return app.listed !== false && used.indexOf(app.id) < 0; }).sort(function (a, b) {
