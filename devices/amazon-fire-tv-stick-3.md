@@ -61,14 +61,14 @@ HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognise
 | App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
 | Smoothness | ✅ Judged by eye. Half of 44 measured frames took 25 ms or longer, while key events from the PC also used the processor | 0.4.1 | 2026-12-27 |
 | Opening after waking up | ✅ Also when the home screen of Amazon was open before | 0.5.0 | 2026-12-28 |
-| Opening after a restart | – Test not valid: the launcher had been force-stopped shortly before, Android then sends no start signal | 0.5.0 | 2026-12-28 |
-| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, the update to the wide picture is not shown, even after a restart. Amazon seems to keep the old one | 0.5.0 | 2026-12-28 |
+| Opening after a restart | ✅ About 45 seconds after the home screen of Amazon appears. Does not work after a force stop until the launcher was opened once | 0.5.0 | 2026-12-28 |
+| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, the wide picture is not shown, even after deleting, installing again and restarting. Amazon seems to keep the old one for the package name | 0.5.0 | 2026-12-28 |
 | Renaming with the on-screen keyboard | – | | |
-| Removal | – | | |
+| Removal | ✅ With `adb uninstall` | 0.5.0 | 2026-12-28 |
 
 Currently installed: 0.5.0. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
 
 ## Open points
 
-- Version 0.5.0: opening after a restart, picture in the app list after a fresh installation
-- On-screen keyboard, removal
+- Picture in the app list, possibly with a new package name
+- On-screen keyboard

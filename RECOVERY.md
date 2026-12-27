@@ -35,7 +35,7 @@ According to Samsung, resetting Smart Hub in the TV menu removes apps and logins
 
 ## Fire TV, Android TV, Google TV
 
-The launcher is an ordinary app without access to the internet and is not registered as a home screen. The Home key always leads back to the original home screen. **Deleting has not been tried yet.**
+The launcher is an ordinary app without access to the internet and is not registered as a home screen. The Home key always leads back to the original home screen. Deleting from a PC was tried on the Fire TV Stick (3rd generation).
 
 - **Reset the settings:** in the launcher under Settings → Reset
 - **Stop it from opening by itself:** in the launcher under Settings → Open automatically → Off

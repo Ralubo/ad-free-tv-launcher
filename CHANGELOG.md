@@ -4,7 +4,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbe
 
 ## [0.5.0] - 2026-12-27
 
-Installed on a Fire TV Stick (3rd generation). Opening after waking up works, opening after a restart is not confirmed yet.
+Installed on a Fire TV Stick (3rd generation). Opening after waking up and after a restart works. Amazon still shows the old picture in the app list.
 
 ### Added
 
