@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, user-scalable=no">
+<title>Launcher</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="wallpaper" id="wallpaper-a"></div>
+  <div class="wallpaper" id="wallpaper-b"></div>
+  <div id="shade"></div>
+
+  <div id="home">
+    <div id="clock"><div id="time"></div><div id="date"></div></div>
+    <div id="gear">
+      <span class="ring"></span>
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <path d="M5 12h16M31 12h4M5 28h4M19 28h16"/><circle cx="26" cy="12" r="4.6"/><circle cx="14" cy="28" r="4.6"/>
+      </svg>
+    </div>
+    <div id="dock">
+      <div class="glass"><div class="glass-blur" id="dock-blur"></div><div class="glass-tint" id="dock-tint"></div><div class="glass-shine"></div></div>
+      <div id="dock-view"><div id="dock-rows"></div></div>
+      <div id="dock-empty">Alle Kacheln sind ausgeblendet. Oben rechts in den Einstellungen kannst du sie wieder einblenden.</div>
+    </div>
+  </div>
+
+  <div id="panel">
+    <div class="glass"><div class="glass-blur" id="panel-blur"></div><div class="glass-tint"></div><div class="glass-shine"></div></div>
+    <div id="panel-title"></div>
+    <div id="panel-view"><div id="panel-rows"></div></div>
+    <div id="panel-hint"></div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="js/util.js"></script>
+<script src="js/catalog.js"></script>
+<!-- local.js und platform.js legt tools/build.js an -->
+<script src="js/local.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/store.js"></script>
+<script src="js/wallpaper.js"></script>
+<script src="js/home.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
