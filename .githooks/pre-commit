@@ -1,0 +1,3 @@
+#!/bin/sh
+# Verhindert Commits mit privaten Daten, Schlüsseln, Paketen oder ungeklärten Bildern
+exec node --test tests/repository.test.js

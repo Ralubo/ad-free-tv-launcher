@@ -1,0 +1,32 @@
+# Nur lokal: eigene Logos, Bilder, Einstellungen
+/local/
+# Nie veröffentlichen: private Protokolle, alte Pakete, Originaldokumente
+/private/
+# Fremde Repositories, siehe tools/fetch-references.js
+/references/
+# Erzeugt
+/build/
+/dist/
+node_modules/
+__pycache__/
+# Zertifikate, Schlüssel, Pakete
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+*.csr
+*.pwd
+*.jks
+*.keystore
+*.wgt
+*.tpk
+*.apk
+*.ipk
+device-profile.xml
+profiles.xml
+.env*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
