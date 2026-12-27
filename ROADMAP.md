@@ -5,7 +5,7 @@
 - [x] Feasibility checked on the UE43JU6050
 - [x] Home screen, settings, backgrounds
 - [x] Version 0.2.0 confirmed on the device
-- [ ] Test version 0.3.0 (English and German) on the device
+- [x] Version 0.3.0 confirmed on the device, with the German interface
 - [ ] Check renaming with the on-screen keyboard on the device
 - [ ] Check the PS4 on its HDMI port
 - [ ] Check whether the app can read the icons that ship with the TV

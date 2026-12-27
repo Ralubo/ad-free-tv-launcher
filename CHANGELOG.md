@@ -4,7 +4,7 @@ Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbe
 
 ## [0.3.0] - 2026-12-27
 
-Not installed on any TV yet. Tested in a browser and against an imitated Tizen API.
+Installed and confirmed on the Samsung UE43JU6050 with the German interface. English was only tested in a browser.
 
 ### Added
 

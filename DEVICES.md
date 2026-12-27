@@ -6,7 +6,7 @@
 
 | Device | Year | System | Launcher | Remote | Apps | HDMI | Live TV | Profile |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Samsung UE43JU6050 | 2015 | Tizen 2.3.0 | 0.2.0 | ✅ | ✅ | ✅ HDMI 1 | ✅ | [Profile](devices/samsung-ue43ju6050.md) |
+| Samsung UE43JU6050 | 2015 | Tizen 2.3.0 | 0.3.0 | ✅ | ✅ | ✅ HDMI 1 | ✅ | [Profile](devices/samsung-ue43ju6050.md) |
 
 ✅ tested and working · ⚠️ tested with limitations · ❌ tested, does not work · – not tested
 

@@ -59,22 +59,22 @@ Not found: Disney+, HBO Max, RTL+, Spotify. According to Samsung, Disney+ and HB
 
 | Feature | Result | Launcher version | Date |
 | --- | --- | --- | --- |
-| Installation and update | ✅ | 0.1.0, 0.1.1, 0.2.0 | 2026-12-27 |
-| Display | ✅ Tiles briefly had square corners in 0.1.0, fixed in 0.1.1 | 0.1.1, 0.2.0 | 2026-12-27 |
-| Remote control | ✅ | 0.1.1, 0.2.0 | 2026-12-27 |
-| Launching apps | ✅ | 0.1.0, 0.2.0 | 2026-12-27 |
-| HDMI 1 (PS5) | ✅ Picture and sound | 0.1.0, 0.2.0 | 2026-12-27 |
+| Installation and update | ✅ Settings from 0.2.0 were kept in 0.3.0 | 0.1.0, 0.1.1, 0.2.0, 0.3.0 | 2026-12-27 |
+| Display | ✅ Tiles briefly had square corners in 0.1.0, fixed in 0.1.1 | 0.1.1, 0.2.0, 0.3.0 | 2026-12-27 |
+| Remote control | ✅ | 0.1.1, 0.2.0, 0.3.0 | 2026-12-27 |
+| Launching apps | ✅ | 0.1.0, 0.2.0, 0.3.0 | 2026-12-27 |
+| HDMI 1 (PS5) | ✅ Picture and sound | 0.1.0, 0.2.0, 0.3.0 | 2026-12-27 |
 | Controlling the PS5 with the TV remote afterwards | ❌ Only works if HDMI 1 was selected with the Source key | Probe app 0.1.3 | 2026-12-27 |
 | HDMI 2 (PS4) | – PS4 was not connected | | |
 | Live TV | ✅ | 0.1.0, 0.2.0 | 2026-12-27 |
 | Reading app icons from the TV | – | | |
 | Renaming with the on-screen keyboard | – | | |
 | Choosing your own picture on the TV | Not available, added on the PC instead | | |
-| Interface language following the TV | – New in 0.3.0 | | |
+| Interface language following the TV | ✅ German. English not tried on the device | 0.3.0 | 2026-12-27 |
 | Start when the TV turns on | ❌ The menu only offers "Smart Hub" and channel-bound apps, not the last used app | | 2026-12-27 |
 | Removing the launcher | – | | |
 
-Currently installed: 0.2.0.
+Currently installed: 0.3.0.
 
 ## Installation and setup
 
@@ -93,4 +93,4 @@ The launcher is an ordinary app and changes no system files. Ways to remove it a
 
 - HDMI 2 with a connected PS4
 - On-screen keyboard, app icons, removal
-- Version 0.3.0
+- English interface
