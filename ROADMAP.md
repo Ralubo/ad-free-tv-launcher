@@ -26,11 +26,14 @@
 - [ ] Find a test device
 - [ ] Implement `platforms/tizen/`, see the [plan](platforms/tizen/README.md)
 
-## Phase 4: Android TV and Google TV
+## Phase 4: Fire TV, Android TV and Google TV
 
-- [ ] Find a test device
-- [ ] Implement `platforms/android-tv/`, see the [plan](platforms/android-tv/README.md)
-- [ ] Set the launcher as the home screen and document the way back
+- [x] Test device: Fire TV Stick (3rd generation)
+- [x] Implement `platforms/android-tv/`
+- [ ] Test version 0.4.0 on the Fire TV Stick
+- [ ] Try the app IDs and names of HBO Max, Apple TV, WOW and Paramount+ on the device
+- [ ] Find a test device with Android TV or Google TV
+- [ ] Offer the launcher as the home screen where the system allows it, and document the way back
 
 ## Later
 

@@ -87,10 +87,8 @@
         ok: function () { go(function () { return tilePage(tile.key); }); }
       };
     });
-    rows.unshift(
-      { label: L.text.addApp, value: '›', hint: L.text.addAppHint, ok: function () { go(appsPage); } },
-      { label: L.text.addHdmi, value: '›', hint: L.text.addHdmiHint, ok: function () { go(hdmiPage); } }
-    );
+    if (!L.platform.noInputs) { rows.unshift({ label: L.text.addHdmi, value: '›', hint: L.text.addHdmiHint, ok: function () { go(hdmiPage); } }); }
+    rows.unshift({ label: L.text.addApp, value: '›', hint: L.text.addAppHint, ok: function () { go(appsPage); } });
     return { title: L.text.tiles, rows: rows };
   }
 

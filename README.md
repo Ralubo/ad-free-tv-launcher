@@ -27,7 +27,8 @@ The public project shows names instead of brand logos. You can add logos locally
 | Samsung Tizen 2.3 (2015 models) | Tested on the UE43JU6050 |
 | PC browser (preview) | Tested |
 | Newer Samsung Tizen TVs | Planned |
-| Android TV, Google TV | Planned |
+| Amazon Fire TV (Fire OS) | Implemented, not tested on a device yet |
+| Android TV, Google TV | Same package as Fire TV, untested |
 | LG webOS | Possible later |
 
 ## Try it in a browser
@@ -44,11 +45,12 @@ Then open `build/browser/index.html`. Arrow keys move the focus, Enter opens, Es
 
 ## Install it on a TV
 
-For now only on Samsung Tizen 2.3: [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md). There are no ready-made packages, because Samsung ties each package to a personal certificate and a single device.
+- **Samsung Tizen 2.3:** [platforms/tizen-legacy/README.md](platforms/tizen-legacy/README.md). There are no ready-made packages, because Samsung ties each package to a personal certificate and a single device.
+- **Fire TV, Android TV, Google TV (untested):** [platforms/android-tv/README.md](platforms/android-tv/README.md)
 
 **Good to know first:**
 
-- The launcher is an app. It does not replace the Samsung home screen or its ads, and it does not start by itself when the TV turns on.
+- The launcher is an app. It does not replace the home screen of the maker or its ads, and it does not start by itself when the TV turns on.
 - Install at your own risk. The launcher changes no system files and needs no root. To remove it, see [RECOVERY.md](RECOVERY.md).
 
 ## Documentation

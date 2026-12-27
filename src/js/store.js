@@ -21,9 +21,14 @@
     return L.find(L.catalog, function (entry) { return entry.key === key; });
   }
 
+  // A platform may bring its own selection and order
+  function defaultKeys() {
+    return L.platform.tiles || L.catalog.filter(function (entry) { return !entry.extra; }).map(function (entry) { return entry.key; });
+  }
+
   function defaults() {
     return {
-      tiles: L.catalog.map(function (entry) { return { key: entry.key }; }),
+      tiles: defaultKeys().map(function (key) { return { key: key }; }),
       background: 'lake', transparency: 40, size: 'large', clock: true, logos: 'tv'
     };
   }

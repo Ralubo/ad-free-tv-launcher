@@ -23,7 +23,7 @@ test('Every language has the same texts and placeholders', () => {
 
 test('Every text used in the code exists and every text is used', () => {
   const files = fs.readdirSync(path.join(ROOT, 'src/js')).filter((name) => name !== 'text.js').map((name) => `src/js/${name}`)
-    .concat(['platforms/browser/platform.js', 'platforms/tizen-legacy/platform.js']);
+    .concat(['platforms/browser/platform.js', 'platforms/tizen-legacy/platform.js', 'platforms/android-tv/platform.js']);
   const used = new Set(files.flatMap((file) => [...read(file).matchAll(/\b(?:L|Launcher)\.text\.(\w+)/g)].map((match) => match[1])));
   assert.deepStrictEqual([...used].sort(), Object.keys(load('en').languages.en).sort());
 });

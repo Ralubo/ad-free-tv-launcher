@@ -1,6 +1,7 @@
 /* Known tiles in their default order, the same on every platform.
    App IDs live in the platform's appIds.
    match: fallback by display name when no ID fits.
+   extra: only a default tile where the platform's tiles list it.
    art: name of a logo from local/ (see docs/logos.md). Without a logo the tile shows its name. */
 window.Launcher = window.Launcher || {};
 
@@ -16,7 +17,12 @@ Launcher.catalog = [
   { key: 'ard', kind: 'app', name: 'ARD Mediathek', art: 'ard', match: /^ard mediathek/i },
   { key: 'zdf', kind: 'app', name: 'ZDF Mediathek', art: 'zdf', match: /^zdf( ?mediathek)?$/i },
   { key: 'spotify', kind: 'app', name: 'Spotify', art: 'spotify', match: /^spotify/i },
-  { key: 'tv', kind: 'tv', name: 'Live TV' }
+  { key: 'tv', kind: 'tv', name: 'Live TV' },
+  { key: 'appletv', kind: 'app', name: 'Apple TV', art: 'appletv', match: /^apple ?tv ?\+?$/i, extra: true },
+  { key: 'wow', kind: 'app', name: 'WOW', art: 'wow', match: /^(wow|sky ticket)$/i, extra: true },
+  { key: 'paramount', kind: 'app', name: 'Paramount+', art: 'paramount', match: /^paramount ?(\+|plus)$/i, extra: true },
+  { key: 'joyn', kind: 'app', name: 'Joyn', art: 'joyn', match: /^joyn/i, extra: true },
+  { key: 'crunchyroll', kind: 'app', name: 'Crunchyroll', art: 'crunchyroll', match: /^crunchyroll$/i, extra: true }
 ];
 
 // Logos for apps that can be added

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import resvg_py
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 PHOTOS = ROOT / 'assets' / 'backgrounds'
@@ -110,17 +110,40 @@ def clean(folder):
         old.unlink()
 
 
-def save_icon(path):
-    """Launcher icon: six glass tiles on the dark gradient, own design."""
-    ground = Image.open(PUBLIC / 'gradient.jpg').convert('RGBA').resize((2048, 1152)).crop((600, 0, 1752, 1152))
-    glass = Image.new('RGBA', ground.size)
+def glass_tiles():
+    """Six glass tiles, own design."""
+    glass = Image.new('RGBA', (1152, 1152))
     draw = ImageDraw.Draw(glass)
     draw.rounded_rectangle((110, 330, 1042, 822), 90, fill=(255, 255, 255, 46), outline=(255, 255, 255, 120), width=6)
     for row in range(2):
         for col in range(3):
             x, y = 180 + col * 272, 400 + row * 188
             draw.rounded_rectangle((x, y, x + 248, y + 160), 36, fill=(255, 255, 255, 110 if row or col else 245))
-    Image.alpha_composite(ground, glass).convert('RGB').resize((512, 512), Image.LANCZOS).save(path)
+    return glass
+
+
+def save_icon(path):
+    """Launcher icon: glass tiles on the dark gradient."""
+    ground = Image.open(PUBLIC / 'gradient.jpg').convert('RGBA').resize((2048, 1152)).crop((600, 0, 1752, 1152))
+    Image.alpha_composite(ground, glass_tiles()).convert('RGB').resize((512, 512), Image.LANCZOS).save(path)
+
+
+def save_banner(path):
+    """Banner for Android TV: glass tiles next to the name."""
+    banner = Image.open(PUBLIC / 'gradient.jpg').convert('RGBA').resize((1280, 720))
+    banner.alpha_composite(glass_tiles().crop((90, 312, 1062, 840)).resize((520, 282), Image.LANCZOS), (70, 219))
+    font = ImageFont.truetype(str(ROOT / 'src' / 'fonts' / 'inter-600.woff'), 120)
+    ImageDraw.Draw(banner).text((640, 360), 'Launcher', font=font, fill='#ffffff', anchor='lm')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    banner.convert('RGB').resize((640, 360), Image.LANCZOS).save(path, optimize=True)
+
+
+def build_icons():
+    icon = ROOT / 'platforms' / 'tizen-legacy' / 'icon.png'
+    save_icon(icon)
+    android = ROOT / 'platforms' / 'android-tv' / 'res' / 'drawable-nodpi'
+    save_banner(android / 'banner.png')
+    Image.open(icon).resize((320, 320), Image.LANCZOS).save(android / 'icon.png', optimize=True)
 
 
 def build_public():
@@ -129,7 +152,7 @@ def build_public():
         photo = Image.open(PHOTOS / f'{key}.jpg').convert('RGB')
         save_background(photo.point(lambda v, d=dim: round(v * d)), key, PUBLIC)
     save_background(gradient(), 'gradient', PUBLIC)
-    save_icon(ROOT / 'platforms' / 'tizen-legacy' / 'icon.png')
+    build_icons()
 
 
 def build_local():

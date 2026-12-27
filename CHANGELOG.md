@@ -2,6 +2,22 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
 
+## [0.4.0] - 2026-12-27
+
+Not installed on any device yet. Tested in a browser and against an imitated Android bridge.
+
+### Added
+
+- First version for Fire TV, Android TV and Google TV, without any permissions
+- `npm run package:android-tv` builds a signed package without Gradle
+- Known tiles for Apple TV, WOW, Paramount+, Joyn and Crunchyroll
+- A platform can choose its own default tiles and leave out HDMI and live TV
+- App banners from the device fill the whole tile
+
+### Changed
+
+- Up to three rows of tiles are visible at once
+
 ## [0.3.0] - 2026-12-27
 
 Installed and confirmed on the Samsung UE43JU6050 with the German interface. English was only tested in a browser.

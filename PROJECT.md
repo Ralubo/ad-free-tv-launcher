@@ -39,6 +39,9 @@
 | 2026-12-27 | Everything in the repository is in English | International audience. Replaces the earlier choice of German |
 | 2026-12-27 | Interface in English and German | English by default, German when the TV is set to German |
 | 2026-12-27 | Public repository `Ralubo/ad-free-tv-launcher` | Approved by the project owner |
+| 2026-12-27 | Android version: the shared interface in a WebView, plain Java, no Gradle | One small file of native code, nothing to download beyond the Android SDK |
+| 2026-12-27 | The Android version is an ordinary app, not a home screen | Amazon blocks other home screens on Fire TV. Bypassing that is ruled out |
+| 2026-12-27 | No HDMI and live TV tiles on Android for now | Sticks have no inputs, TVs with Android need a test device |
 
 ## Collaboration
 

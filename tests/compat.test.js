@@ -7,7 +7,7 @@ const path = require('node:path');
 const { ROOT, read } = require('./helpers.js');
 
 const files = fs.readdirSync(path.join(ROOT, 'src/js')).map((name) => `src/js/${name}`)
-  .concat(['platforms/tizen-legacy/platform.js', 'tools/probe-app/main.js']);
+  .concat(['platforms/tizen-legacy/platform.js', 'platforms/android-tv/platform.js', 'tools/probe-app/main.js']);
 const modern = /=>|`|\b(let|const|class|async|await|Promise|fetch|Symbol|Map|Set)\b(?!['\w-])|\.(includes|find|findIndex|startsWith|endsWith|padStart|closest|append|remove|replaceWith|from|assign|values|entries)\(/;
 
 files.forEach((file) => test(`ES5: ${file}`, () => {

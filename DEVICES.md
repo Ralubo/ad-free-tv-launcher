@@ -15,7 +15,8 @@
 | Platform | Basis |
 | --- | --- |
 | Samsung Tizen 3.0 and newer | Same base technology, Glass Home and CleanFrame run there according to their project pages. Needs its own platform code |
-| Android TV, Google TV | cleanyourtv replaces the home screen there. Needs its own platform code |
+| Amazon Fire TV with Fire OS | Implemented, not tested on a device yet. Read so far: [Fire TV Stick, 3rd generation](devices/amazon-fire-tv-stick-3.md) |
+| Android TV, Google TV | Same package as Fire TV, no test device yet |
 | LG webOS | Web apps are possible, HDMI switching and home screen not examined |
 
 ## Add a device

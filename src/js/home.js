@@ -3,7 +3,7 @@
   'use strict';
 
   var COLUMNS = 6;
-  var VISIBLE_ROWS = 2;
+  var VISIBLE_ROWS = 3;
   var GAP = 28;
   var PAD_TOP = 34;
   var PAD_BOTTOM = 20;
@@ -40,7 +40,7 @@
     if (tvIcon || tile.art) {
       image = document.createElement('img');
       image.alt = '';
-      image.className = tvIcon ? 'tv-icon' : '';
+      image.className = tvIcon && !tile.app.banner ? 'tv-icon' : '';
       image.onerror = function () {
         image.onerror = null;
         parent.removeChild(image);
