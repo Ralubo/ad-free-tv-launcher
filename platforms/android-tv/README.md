@@ -24,7 +24,7 @@ The signed package is then in `dist/`. The first run creates a signing key in `l
 1. **Developer options on Fire TV:** Settings → My Fire TV → About, press the middle key seven times on the device name, go back and turn on ADB debugging in the developer options.
 2. **Connect:** `adb connect <TV-IP>:5555` and confirm on the TV
 3. **Install:** `adb -s <TV-IP>:5555 install -r <package>.apk`
-4. **Start:** `adb -s <TV-IP>:5555 shell am start -n io.github.ralubo.adfreetv/.MainActivity`
+4. **Start:** `adb -s <TV-IP>:5555 shell am start -n io.github.ralubo.launcher/.MainActivity`
 5. Turn off ADB debugging when you are done.
 
 The launcher appears among the apps as "Launcher". Removal: [RECOVERY.md](../../RECOVERY.md)

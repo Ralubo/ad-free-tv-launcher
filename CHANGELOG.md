@@ -2,6 +2,15 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
 
+## [0.6.1] - 2026-12-28
+
+Not installed on any device yet.
+
+### Changed
+
+- Fire TV: icon with a transparent ground, so that the gray tile of Amazon has no visible bars
+- Fire TV: new package name `io.github.ralubo.launcher`, because Amazon keeps the first picture of a package name. Earlier versions have to be deleted by hand, their settings are lost
+
 ## [0.6.0] - 2026-12-28
 
 Installed on a Fire TV Stick (3rd generation). Opens about 30 seconds earlier after a restart, the moving background runs smoothly. Amazon squeezes the wide picture in its app list into a square.

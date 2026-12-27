@@ -1,4 +1,4 @@
-package io.github.ralubo.adfreetv;
+package io.github.ralubo.launcher;
 
 import android.app.Notification;
 import android.app.NotificationChannel;

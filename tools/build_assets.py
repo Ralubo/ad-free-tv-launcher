@@ -138,12 +138,32 @@ def save_banner(path):
     banner.convert('RGB').resize((640, 360), Image.LANCZOS).save(path, optimize=True)
 
 
+def save_clear_icon(path):
+    """Icon for Fire TV: no ground of its own, so that the gray of Amazon fills the whole tile."""
+    size, width, height, gap = 1024, 300, 196, 32
+    left, right = np.array((38, 160, 190)), np.array((134, 84, 190))
+    ramp = left + (right - left) * np.linspace(0, 1, size)[:, None]
+    colors = Image.fromarray(np.tile(ramp.round().astype(np.uint8), (size, 1, 1)))
+    shape = Image.new('L', (size, size))
+    draw = ImageDraw.Draw(shape)
+    for row in range(2):
+        for col in range(3):
+            x, y = 30 + col * (width + gap), 160 + row * (height + gap)
+            draw.rounded_rectangle((x, y, x + width - 1, y + height - 1), 46, fill=255)
+    colors.paste('#ffffff', (0, 0, 30 + width + gap // 2, 160 + height + gap // 2))
+    icon = Image.new('RGBA', (size, size), (255, 255, 255, 0))
+    icon.paste(colors, (0, 0), shape)
+    font = ImageFont.truetype(str(ROOT / 'src' / 'fonts' / 'inter-600.woff'), 206)
+    ImageDraw.Draw(icon).text((size / 2, 770), 'Launcher', font=font, fill='#ffffff', anchor='mm')
+    icon.resize((512, 512), Image.LANCZOS).save(path, optimize=True)
+
+
 def build_icons():
     icon = ROOT / 'platforms' / 'tizen-legacy' / 'icon.png'
     save_icon(icon)
     android = ROOT / 'platforms' / 'android-tv' / 'res' / 'drawable-nodpi'
     save_banner(android / 'banner.png')
-    Image.open(icon).resize((320, 320), Image.LANCZOS).save(android / 'icon.png', optimize=True)
+    save_clear_icon(android / 'icon.png')
 
 
 def build_public():

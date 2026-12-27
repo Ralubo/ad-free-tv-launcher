@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The only permissions are for opening the launcher when the device starts or wakes up. It cannot reach the internet.
      It does not register as a home screen, see README.md. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ralubo.adfreetv">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ralubo.launcher">
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-feature android:name="android.software.leanback" android:required="false"/>
@@ -10,8 +10,8 @@
         <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
         <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
     </queries>
-    <!-- Fire TV shows the icon instead of the banner and squeezes it into a square on a gray 16:9 tile -->
-    <application android:label="Launcher" android:icon="@drawable/banner" android:banner="@drawable/banner" android:theme="@style/Launcher" android:allowBackup="false">
+    <!-- Fire TV shows the icon instead of the banner, as a square on a gray 16:9 tile. That is why the icon is transparent -->
+    <application android:label="Launcher" android:icon="@drawable/icon" android:banner="@drawable/banner" android:theme="@style/Launcher" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode">
             <intent-filter>

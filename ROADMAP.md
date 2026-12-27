@@ -33,7 +33,7 @@
 - [x] Version 0.4.1 confirmed on the Fire TV Stick
 - [x] Opening automatically (0.5.0) confirmed on the Fire TV Stick
 - [x] Test version 0.6.0 on the Fire TV Stick
-- [ ] Square icon with a transparent ground for the app list of Amazon
+- [ ] Test the transparent icon (0.6.1) in the app list of Amazon
 - [ ] Test the moving background on the Samsung UE43JU6050
 - [ ] Try the app IDs and names of HBO Max, Apple TV, WOW and Paramount+ on the device
 - [ ] Find a test device with Android TV or Google TV
