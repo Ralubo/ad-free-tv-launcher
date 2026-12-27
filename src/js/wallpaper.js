@@ -27,6 +27,7 @@
   function apply() {
     var item = find(L.store.get('background'));
     var image;
+    L.toggle(L.$('stage'), 'live', L.store.get('motion'));
     if (current === item.key) { return; }
     current = item.key;
     image = new Image();

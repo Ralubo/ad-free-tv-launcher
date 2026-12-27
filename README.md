@@ -10,7 +10,7 @@
 
 - Tiles for apps, HDMI devices (PS5, PS4, receiver) and live TV: add, hide, rename, move
 - Apps that are not installed are hidden automatically, the rest spread evenly over the rows
-- Four backgrounds, your own pictures, adjustable transparency and tile size
+- Four backgrounds, your own pictures, optional slow motion, adjustable transparency and tile size
 - Clock and date, can be hidden
 - English and German, following the system language
 - No ads, no tracking, no internet connection. No background services, except on Fire TV for opening automatically

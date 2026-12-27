@@ -43,10 +43,11 @@ Last updated: 2026-12-28
 | Joyn | `de.prosiebensat1digital.seventv` |
 | ARD Mediathek | `de.swr.ard.avp.mobile.android.amazon` |
 | ZDF Mediathek | `com.zdf.android.mediathek`, not marked as a TV app |
+| Paramount+ | `com.cbs.ca` |
 | Spotify | `com.spotify.tv.android` |
 | Crunchyroll | `com.crunchyroll.crunchyroid` |
 
-HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognises them by name.
+HBO Max, Apple TV and WOW were not installed. The launcher recognises them by name.
 
 ## Features
 

@@ -40,7 +40,7 @@ The launcher is an ordinary app without access to the internet and is not regist
 - **Reset the settings:** in the launcher under Settings → Reset
 - **Stop it from opening by itself:** in the launcher under Settings → Open automatically → Off
 - **Delete on Fire TV:** Settings → Applications → Manage Installed Applications → Launcher → Uninstall
-- **Delete from a PC:** `adb -s <TV-IP>:5555 uninstall io.github.ralubo.adfreetvlauncher`
+- **Delete from a PC:** `adb -s <TV-IP>:5555 uninstall io.github.ralubo.adfreetv`
 - **Afterwards:** turn off ADB debugging again in the developer options
 
 ## Common problems

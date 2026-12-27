@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The only permissions are for opening the launcher when the device starts or wakes up. It cannot reach the internet.
      It does not register as a home screen, see README.md. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ralubo.adfreetvlauncher">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ralubo.adfreetv">
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-feature android:name="android.software.leanback" android:required="false"/>
@@ -22,7 +22,8 @@
         </activity>
         <service android:name=".AutoStart" android:exported="false" android:process=":autostart"/>
         <receiver android:name=".AutoStart$Boot" android:exported="true" android:process=":autostart">
-            <intent-filter>
+            <!-- Dozens of apps wait for this signal, a high priority puts the launcher near the front -->
+            <intent-filter android:priority="999">
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>

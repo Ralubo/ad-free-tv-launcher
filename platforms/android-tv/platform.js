@@ -11,6 +11,7 @@ Launcher.platform = (function (L) {
     prime: ['com.amazon.firebat'],
     youtube: ['com.amazon.firetv.youtube'],
     disney: ['com.disney.disneyplus'],
+    paramount: ['com.cbs.ca'],
     rtlplus: ['de.cbc.tvnow.firetv'],
     ard: ['de.swr.ard.avp.mobile.android.amazon'],
     zdf: ['com.zdf.android.mediathek'],

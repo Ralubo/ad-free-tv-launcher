@@ -12,7 +12,7 @@
 
 **Tiles in default order:** PS5, PS4, Netflix, Prime Video, YouTube, Disney+, HBO Max, RTL+, ARD Mediathek, ZDF Mediathek, Spotify, Live TV.
 
-**Settings:** add, hide, rename and move tiles, more HDMI sources, background, own pictures, transparency, tile size, clock and date.
+**Settings:** add, hide, rename and move tiles, more HDMI sources, background, own pictures, moving background, transparency, tile size, clock and date.
 
 **Limits:**
 
@@ -42,6 +42,7 @@
 | 2026-12-27 | Android version: the shared interface in a WebView, plain Java, no Gradle | One small file of native code, nothing to download beyond the Android SDK |
 | 2026-12-27 | The Android version is an ordinary app, not a home screen | Amazon blocks other home screens on Fire TV. Bypassing that is ruled out |
 | 2026-12-27 | On Fire TV the launcher opens itself when the device starts or wakes up | Wish of the project owner. Uses ordinary Android functions. The needed background service is small, runs in its own process and can be turned off |
+| 2026-12-28 | Moving background by slowly drifting the photo, no videos | Uses only `transform`, needs no extra files and little power. Off by default |
 | 2026-12-27 | No HDMI and live TV tiles on Android for now | Sticks have no inputs, TVs with Android need a test device |
 
 ## Collaboration

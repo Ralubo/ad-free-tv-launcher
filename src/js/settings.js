@@ -48,6 +48,7 @@
     var rows = [
       { label: L.text.tiles, value: '›', hint: L.text.tilesHint, ok: function () { go(tilesPage); } },
       { label: L.text.background, value: L.wallpaper.find(L.store.get('background')).name + '  ›', hint: L.text.backgroundHint, ok: function () { go(backgroundPage); } },
+      { label: L.text.motion, value: onOff(L.store.get('motion')), hint: L.text.motionHint, ok: function () { L.store.set('motion', !L.store.get('motion')); L.wallpaper.apply(); render(); } },
       choice(L.text.transparency, L.text.transparencyHint, levels.map(function (n) { return n + ' %'; }),
         Math.max(0, levels.indexOf(L.store.get('transparency'))), function (i) { L.store.set('transparency', levels[i]); }),
       choice(L.text.tileSize, L.text.tileSizeHint, sizes.map(function (size) { return size.name; }),

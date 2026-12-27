@@ -1,4 +1,4 @@
-package io.github.ralubo.adfreetvlauncher;
+package io.github.ralubo.adfreetv;
 
 import android.app.Activity;
 import android.content.Intent;

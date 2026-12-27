@@ -29,7 +29,7 @@
   function defaults() {
     return {
       tiles: defaultKeys().map(function (key) { return { key: key }; }),
-      background: 'lake', transparency: 40, size: 'large', clock: true, logos: 'tv'
+      background: 'lake', transparency: 40, size: 'large', clock: true, motion: false, logos: 'tv'
     };
   }
 

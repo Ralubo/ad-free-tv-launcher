@@ -2,6 +2,19 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
 
+## [0.6.0] - 2026-12-28
+
+Not installed on any device yet.
+
+### Added
+
+- Moving background: the picture drifts and zooms very slowly. Off by default
+
+### Changed
+
+- Fire TV: new package name `io.github.ralubo.adfreetv`, because Amazon keeps showing the old picture for the previous one. Earlier versions have to be deleted by hand, their settings are lost
+- Fire TV: the launcher asks to be opened earlier after a restart
+
 ## [0.5.0] - 2026-12-27
 
 Installed on a Fire TV Stick (3rd generation). Opening after waking up and after a restart works. Amazon still shows the old picture in the app list.

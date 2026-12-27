@@ -45,6 +45,7 @@ window.addEventListener('load', async () => {
     go('Remove'); press('o'); is('removed', names().includes('HDMI 4'), false);
     press('b'); go('Tile size'); press('ll'); is('tile size', $('.tile-box').style.width, '192px'); press('rr');
     go('Clock and date'); press('o'); is('clock off', $('#clock').style.display, 'none'); press('o');
+    go('Moving background'); press('o'); is('moving background', getComputedStyle($('#wallpaper-a')).animationName, 'drift'); press('o'); is('still background', getComputedStyle($('#wallpaper-a')).animationName, 'none');
     go('Background'); press('o'); go('Ocean'); press('o'); is('background', L.store.get('background'), 'ocean');
     press('bb'); is('closed', focus(), 'SETTINGS');
     L.store.tiles().forEach((tile) => L.store.show(tile.key, false)); is('note without tiles', $('#dock-empty').style.display, 'block');
