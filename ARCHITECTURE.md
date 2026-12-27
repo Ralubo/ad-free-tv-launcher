@@ -47,7 +47,7 @@ The shared part knows no system functions. Calls to `tizen.*`, Android or webOS 
 
 | | Tizen Legacy (2.3) | Newer Tizen | Fire TV, Android TV, Google TV | webOS |
 | --- | --- | --- | --- | --- |
-| Status | Implemented, tested | Planned | Implemented, untested | Idea |
+| Status | Implemented, tested | Planned | Implemented, first tests | Idea |
 | Interface | Web app | Web app | Web app in a native shell | Web app |
 | App launch | Local API, port 8001 | `tizen.application` | Intent | Open |
 | HDMI | `tvwindow.setSource`, then exit | `tvwindow.setSource`, then the TV app | Not implemented. Sticks have no inputs | Open |

@@ -1,6 +1,6 @@
 {
   "name": "ad-free-tv-launcher",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Ad-free home screen launcher for smart TVs with apps, HDMI inputs and live TV. For Samsung Tizen (2015 models) and Fire TV.",
   "keywords": ["smart-tv", "tv-launcher", "launcher", "home-screen", "ad-free", "samsung-tv", "tizen", "tizen-tv", "tizen-web-app", "smart-hub-alternative", "android-tv", "fire-tv", "google-tv", "hdmi"],

@@ -1,6 +1,6 @@
 # Fire TV, Android TV and Google TV
 
-One package for all three systems, from Android 6 on. **Not tested on a device yet.** Fire TV models with Vega OS cannot run Android apps.
+One package for all three systems, from Android 6 on. Tried on a [Fire TV Stick, 3rd generation](../../devices/amazon-fire-tv-stick-3.md), not finished yet. Fire TV models with Vega OS cannot run Android apps.
 
 ## Requirements
 

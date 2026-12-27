@@ -2,9 +2,18 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
 
+## [0.4.1] - 2026-12-27
+
+Not installed on any device yet.
+
+### Fixed
+
+- Fire TV: everything was shown at twice the size
+- Fire TV: Back on the home screen of the launcher led to the last used app instead of the home screen of the device
+
 ## [0.4.0] - 2026-12-27
 
-Not installed on any device yet. Tested in a browser and against an imitated Android bridge.
+Installed on a Fire TV Stick (3rd generation). Apps, remote control and settings worked, but the picture was twice as large as intended.
 
 ### Added
 

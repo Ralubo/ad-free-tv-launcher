@@ -4,8 +4,6 @@ Last updated: 2026-12-27
 
 **Evidence:** *Tested* (tried on the device), *Read* (reported by the device), *Stated* (user or data sheet), *Theoretical* (documentation, not tried)
 
-**The launcher has not been installed on this device yet.**
-
 ## Device
 
 | Property | Value | Evidence |
@@ -17,6 +15,13 @@ Last updated: 2026-12-27
 | Interface resolution | 1920 × 1080, density 320 | Read |
 | Browser engine | Amazon WebView 110 | Read |
 | Launcher platform | [android-tv](../platforms/android-tv/README.md) | |
+
+## Technical limits
+
+| Point | Result | Evidence |
+| --- | --- | --- |
+| Page size | Without a wide viewport the WebView shows a page of 960 × 540, everything else is cut off | Tested |
+| Sleep | Apps can be started over ADB while the device sleeps, screenshots are black then. Wake it with `input keyevent KEYCODE_WAKEUP` | Tested |
 
 ## Interfaces
 
@@ -42,6 +47,23 @@ Last updated: 2026-12-27
 
 HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognises them by name.
 
+## Features
+
+| Feature | Result | Launcher version | Date |
+| --- | --- | --- | --- |
+| Installation | ✅ | 0.4.0 | 2026-12-27 |
+| Display | ❌ Twice the intended size, fix in 0.4.1 not tested yet | 0.4.0 | 2026-12-27 |
+| Recognising apps | ✅ All ten apps in the table above | 0.4.0 | 2026-12-27 |
+| Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
+| Arrow keys, OK, Back, settings | ✅ With key events sent from the PC, not with the remote | 0.4.0 | 2026-12-27 |
+| Interface language following the device | ✅ German | 0.4.0 | 2026-12-27 |
+| App banners as tiles | – | | |
+| Renaming with the on-screen keyboard | – | | |
+| Removal | – | | |
+
+Currently installed: 0.4.0.
+
 ## Open points
 
-- Everything about the launcher: display, remote control, launching apps, banners, on-screen keyboard, removal
+- Version 0.4.1: size, banners, smoothness, use with the real remote
+- On-screen keyboard, removal

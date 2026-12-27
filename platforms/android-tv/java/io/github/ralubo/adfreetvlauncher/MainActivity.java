@@ -40,6 +40,9 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setTextZoom(100);
+        // The page is 1920 pixels wide (viewport in index.html) and is scaled to the screen, whatever its density
+        web.getSettings().setUseWideViewPort(true);
+        web.getSettings().setLoadWithOverviewMode(true);
         web.setWebViewClient(new Client());
         web.addJavascriptInterface(new Bridge(), "AndroidTv");
         setContentView(web);
@@ -108,11 +111,10 @@ public class MainActivity extends Activity {
             }
         }
 
+        // Closing would bring back whatever app was open before, so leave to the home screen
         @JavascriptInterface
         public void exit() {
-            runOnUiThread(new Runnable() {
-                @Override public void run() { finish(); }
-            });
+            startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         }
     }
 

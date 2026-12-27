@@ -27,7 +27,7 @@ The public project shows names instead of brand logos. You can add logos locally
 | Samsung Tizen 2.3 (2015 models) | Tested on the UE43JU6050 |
 | PC browser (preview) | Tested |
 | Newer Samsung Tizen TVs | Planned |
-| Amazon Fire TV (Fire OS) | Implemented, not tested on a device yet |
+| Amazon Fire TV (Fire OS) | First tests on a Fire TV Stick (3rd generation) |
 | Android TV, Google TV | Same package as Fire TV, untested |
 | LG webOS | Possible later |
 

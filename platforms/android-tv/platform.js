@@ -38,7 +38,6 @@ Launcher.platform = (function (L) {
     appIds: APP_IDS,
     tiles: ['netflix', 'prime', 'youtube', 'disney', 'hbomax', 'appletv', 'wow', 'paramount', 'rtlplus', 'joyn', 'ard', 'zdf', 'crunchyroll', 'spotify'],
     noInputs: true,
-    fitToWindow: true,
     getApps: getApps,
     launchApp: function (app, done) { done(AndroidTv.launch(app.id) ? null : L.fill(L.text.openFailed, app.name)); },
     openInput: function (type, port, done) { done(L.fill(L.text.openFailed, type)); },
