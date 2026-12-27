@@ -13,7 +13,7 @@
 - Four backgrounds, your own pictures, adjustable transparency and tile size
 - Clock and date, can be hidden
 - English and German, following the system language
-- No ads, no tracking, no internet connection, no background services
+- No ads, no tracking, no internet connection. No background services, except on Fire TV for opening automatically
 - Runs on old hardware: ES5, no frameworks, blur computed in advance
 
 ![Settings with the list of tiles](docs/images/settings.png)
@@ -27,7 +27,7 @@ The public project shows names instead of brand logos. You can add logos locally
 | Samsung Tizen 2.3 (2015 models) | Tested on the UE43JU6050 |
 | PC browser (preview) | Tested |
 | Newer Samsung Tizen TVs | Planned |
-| Amazon Fire TV (Fire OS) | First tests on a Fire TV Stick (3rd generation) |
+| Amazon Fire TV (Fire OS) | Tested on a Fire TV Stick (3rd generation) |
 | Android TV, Google TV | Same package as Fire TV, untested |
 | LG webOS | Possible later |
 
@@ -50,7 +50,7 @@ Then open `build/browser/index.html`. Arrow keys move the focus, Enter opens, Es
 
 **Good to know first:**
 
-- The launcher is an app. It does not replace the home screen of the maker or its ads, and it does not start by itself when the TV turns on.
+- The launcher is an app. It does not replace the home screen of the maker or its ads, and on Samsung TVs it does not start by itself when the TV turns on.
 - Install at your own risk. The launcher changes no system files and needs no root. To remove it, see [RECOVERY.md](RECOVERY.md).
 
 ## Documentation

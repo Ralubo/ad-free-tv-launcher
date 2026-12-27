@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
         setContentView(web);
         web.requestFocus();
         web.loadUrl("file:///android_asset/index.html");
+        AutoStart.start(this, false);
     }
 
     @Override
@@ -109,6 +110,17 @@ public class MainActivity extends Activity {
             } catch (RuntimeException error) { // not found or not exported
                 return false;
             }
+        }
+
+        /** "on", "off" or empty if the system does not allow it. */
+        @JavascriptInterface
+        public String getAutoStart() {
+            return !AutoStart.isSupported() ? "" : AutoStart.isEnabled(MainActivity.this) ? "on" : "off";
+        }
+
+        @JavascriptInterface
+        public void setAutoStart(boolean on) {
+            AutoStart.setEnabled(MainActivity.this, on);
         }
 
         // Closing would bring back whatever app was open before, so leave to the home screen

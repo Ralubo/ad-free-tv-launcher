@@ -60,6 +60,12 @@
         ok: function () { L.store.set('logos', L.store.get('logos') === 'tv' ? 'bundled' : 'tv'); render(); }
       });
     }
+    if (L.platform.autoStart) {
+      rows.push({
+        label: L.text.autoStart, value: onOff(L.platform.autoStart.get()), hint: L.text.autoStartHint,
+        ok: function () { L.platform.autoStart.set(!L.platform.autoStart.get()); render(); }
+      });
+    }
     rows.push({ label: L.text.reset, value: '›', hint: L.text.resetHint, ok: function () { go(resetPage); } });
     return { title: L.text.settings, rows: rows };
   }

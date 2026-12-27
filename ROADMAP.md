@@ -30,7 +30,8 @@
 
 - [x] Test device: Fire TV Stick (3rd generation)
 - [x] Implement `platforms/android-tv/`
-- [ ] Confirm version 0.4.1 on the Fire TV Stick
+- [x] Version 0.4.1 confirmed on the Fire TV Stick
+- [ ] Test opening automatically (0.5.0) on the Fire TV Stick
 - [ ] Try the app IDs and names of HBO Max, Apple TV, WOW and Paramount+ on the device
 - [ ] Find a test device with Android TV or Google TV
 - [ ] Offer the launcher as the home screen where the system allows it, and document the way back

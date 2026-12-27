@@ -52,12 +52,13 @@ const at = (...parts) => path.join(work, ...parts);
 try {
   const { version } = build('android-tv', { public: process.argv.includes('--public'), out: at('assets') });
   const [major, minor, patch] = version.split('.').map(Number);
-  ['classes', 'dex'].forEach((name) => fs.mkdirSync(at(name)));
+  ['classes', 'dex', 'generated'].forEach((name) => fs.mkdirSync(at(name)));
 
   run(path.join(tools, `aapt2${EXE}`), ['compile', '--dir', path.join(SOURCE, 'res'), '-o', at('res.zip')]);
-  run(path.join(tools, `aapt2${EXE}`), ['link', '-o', at('raw.apk'), '-I', androidJar, '--manifest', path.join(SOURCE, 'AndroidManifest.xml'),
+  run(path.join(tools, `aapt2${EXE}`), ['link', '-o', at('raw.apk'), '-I', androidJar, '--manifest', path.join(SOURCE, 'AndroidManifest.xml'), '--java', at('generated'),
     '--min-sdk-version', MIN_SDK, '--target-sdk-version', TARGET_SDK, '--version-code', String(major * 10000 + minor * 100 + patch), '--version-name', version, at('res.zip')]);
-  const sources = fs.readdirSync(path.join(SOURCE, 'java'), { recursive: true }).filter((name) => name.endsWith('.java')).map((name) => path.join(SOURCE, 'java', name));
+  const sources = [path.join(SOURCE, 'java'), at('generated')].flatMap((folder) => fs.readdirSync(folder, { recursive: true })
+    .filter((name) => name.endsWith('.java')).map((name) => path.join(folder, name)));
   run(java('javac'), ['-encoding', 'UTF-8', '-source', '8', '-target', '8', '-Xlint:-options', '-classpath', androidJar, '-d', at('classes'), ...sources]);
   const classes = fs.readdirSync(at('classes'), { recursive: true }).filter((name) => name.endsWith('.class')).map((name) => at('classes', name));
   run(java('java'), ['-cp', path.join(tools, 'lib', 'd8.jar'), 'com.android.tools.r8.D8', '--release', '--lib', androidJar, '--min-api', MIN_SDK, '--output', at('dex'), ...classes]);

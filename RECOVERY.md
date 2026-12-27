@@ -35,9 +35,10 @@ According to Samsung, resetting Smart Hub in the TV menu removes apps and logins
 
 ## Fire TV, Android TV, Google TV
 
-The launcher is an ordinary app without permissions and is not registered as a home screen. The Home key always leads back to the original home screen. **Deleting has not been tried yet.**
+The launcher is an ordinary app without access to the internet and is not registered as a home screen. The Home key always leads back to the original home screen. **Deleting has not been tried yet.**
 
 - **Reset the settings:** in the launcher under Settings → Reset
+- **Stop it from opening by itself:** in the launcher under Settings → Open automatically → Off
 - **Delete on Fire TV:** Settings → Applications → Manage Installed Applications → Launcher → Uninstall
 - **Delete from a PC:** `adb -s <TV-IP>:5555 uninstall io.github.ralubo.adfreetvlauncher`
 - **Afterwards:** turn off ADB debugging again in the developer options

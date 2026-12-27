@@ -55,10 +55,12 @@ HBO Max, Apple TV, WOW and Paramount+ were not installed. The launcher recognise
 | Display | ✅ Seen in screenshots. Twice the intended size in 0.4.0, fixed in 0.4.1 | 0.4.1 | 2026-12-27 |
 | Recognising apps | ✅ All ten apps in the table above | 0.4.0, 0.4.1 | 2026-12-27 |
 | Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
-| Arrow keys, OK, Back, settings | ✅ With key events sent from the PC, not with the remote | 0.4.0, 0.4.1 | 2026-12-27 |
+| Remote control, settings | ✅ | 0.4.0, 0.4.1 | 2026-12-27 |
 | Interface language following the device | ✅ German | 0.4.0 | 2026-12-27 |
 | App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
-| Smoothness | ⚠️ Half of 44 measured frames took 25 ms or longer, while the key events from the PC also used the processor. Not judged by eye yet | 0.4.1 | 2026-12-27 |
+| Smoothness | ✅ Judged by eye. Half of 44 measured frames took 25 ms or longer, while key events from the PC also used the processor | 0.4.1 | 2026-12-27 |
+| Opening automatically | – New in 0.5.0 | | |
+| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, a wide picture in 0.5.0 is not tested yet | 0.4.1 | 2026-12-27 |
 | Renaming with the on-screen keyboard | – | | |
 | Removal | – | | |
 
@@ -66,5 +68,5 @@ Currently installed: 0.4.1. It opens in 1.5 seconds, or 0.4 seconds when it is s
 
 ## Open points
 
-- Smoothness and use with the real remote
+- Version 0.5.0: opening automatically, picture in the app list
 - On-screen keyboard, removal

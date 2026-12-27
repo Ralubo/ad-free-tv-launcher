@@ -2,9 +2,21 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), version numbers follow [Semantic Versioning](https://semver.org/). Anything may still change before 1.0.0.
 
+## [0.5.0] - 2026-12-27
+
+Not installed on any device yet.
+
+### Added
+
+- Fire TV and Android up to version 9: the launcher opens when the device is turned on or wakes up. Can be turned off in the settings
+
+### Fixed
+
+- Fire TV: the picture in the app list had gray bars on both sides
+
 ## [0.4.1] - 2026-12-27
 
-Installed on a Fire TV Stick (3rd generation) and checked with screenshots. Use with the real remote is not confirmed yet.
+Installed and confirmed on a Fire TV Stick (3rd generation).
 
 ### Fixed
 

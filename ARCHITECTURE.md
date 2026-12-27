@@ -40,6 +40,7 @@ tests/               Automated tests
 | `fitToWindow` | Optional: scale the interface to the window size |
 | `tiles` | Optional: catalog keys of the default tiles in order |
 | `noInputs` | Optional: the device has no HDMI inputs to switch to |
+| `autoStart` | Optional: `{ get(), set(on) }`, open the launcher when the device starts |
 
 The shared part knows no system functions. Calls to `tizen.*`, Android or webOS belong in `platforms/` only.
 
@@ -65,6 +66,7 @@ Only the Tizen Legacy column is based on our own tests. Fire TV, Android TV and 
 - Data is stored in `localStorage` under `launcher.v1`, own pictures under `launcher.images`. Stored data must stay readable after updates.
 - The clock is the only timer, once a minute.
 - The only network connection goes to the TV itself (`127.0.0.1:8001`, Tizen Legacy). The Android version has no network permission.
+- The only background process is `AutoStart.java` on Android, about opening the launcher automatically. It can be turned off.
 
 ## Tests
 

@@ -41,6 +41,7 @@
 | 2026-12-27 | Public repository `Ralubo/ad-free-tv-launcher` | Approved by the project owner |
 | 2026-12-27 | Android version: the shared interface in a WebView, plain Java, no Gradle | One small file of native code, nothing to download beyond the Android SDK |
 | 2026-12-27 | The Android version is an ordinary app, not a home screen | Amazon blocks other home screens on Fire TV. Bypassing that is ruled out |
+| 2026-12-27 | On Fire TV the launcher opens itself when the device starts or wakes up | Wish of the project owner. Uses ordinary Android functions. The needed background service is small, runs in its own process and can be turned off |
 | 2026-12-27 | No HDMI and live TV tiles on Android for now | Sticks have no inputs, TVs with Android need a test device |
 
 ## Collaboration

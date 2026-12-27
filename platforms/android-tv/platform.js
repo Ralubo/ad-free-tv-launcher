@@ -33,11 +33,17 @@ Launcher.platform = (function (L) {
     document.dispatchEvent(event);
   }
 
+  // Not offered where Android does not allow it
+  function autoStart() {
+    return AndroidTv.getAutoStart() ? { get: function () { return AndroidTv.getAutoStart() === 'on'; }, set: function (on) { AndroidTv.setAutoStart(on); } } : null;
+  }
+
   return {
     name: 'android-tv',
     appIds: APP_IDS,
     tiles: ['netflix', 'prime', 'youtube', 'disney', 'hbomax', 'appletv', 'wow', 'paramount', 'rtlplus', 'joyn', 'ard', 'zdf', 'crunchyroll', 'spotify'],
     noInputs: true,
+    autoStart: autoStart(),
     getApps: getApps,
     launchApp: function (app, done) { done(AndroidTv.launch(app.id) ? null : L.fill(L.text.openFailed, app.name)); },
     openInput: function (type, port, done) { done(L.fill(L.text.openFailed, type)); },

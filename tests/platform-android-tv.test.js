@@ -4,13 +4,14 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { read, sandbox } = require('./helpers.js');
 
-function setup(apps) {
+function setup(apps, autoStart = 'on') {
   const calls = [];
   const memory = {};
   const box = sandbox(['src/js/util.js', 'src/js/text.js', 'src/js/catalog.js', 'platforms/android-tv/platform.js', 'src/js/store.js'], {
     localStorage: { getItem: (key) => memory[key] ?? null, setItem: (key, value) => { memory[key] = value; } }, setTimeout, clearTimeout,
     document: { createEvent: () => ({ initEvent(type) { this.type = type; } }), dispatchEvent: (event) => calls.push(`${event.type} ${event.keyCode}`) },
-    AndroidTv: { getApps: () => apps, launch: (id) => { calls.push(`launch ${id}`); return id !== 'broken'; }, exit: () => calls.push('exit') }
+    AndroidTv: { getApps: () => apps, launch: (id) => { calls.push(`launch ${id}`); return id !== 'broken'; }, exit: () => calls.push('exit'),
+      getAutoStart: () => autoStart, setAutoStart: (on) => { autoStart = on ? 'on' : 'off'; } }
   });
   box.Launcher.local = { tiles: [], backgrounds: [] };
   box.Launcher.store.load();
@@ -43,6 +44,16 @@ test('Launch, Back, exit, broken app list', () => {
   assert.match(results[1], /B/);
 });
 
-test('The app asks for no permissions and does not register as home screen', () => {
-  assert.doesNotMatch(read('platforms/android-tv/AndroidManifest.xml'), /uses-permission|category\.HOME/);
+test('Opening automatically can be switched where the system allows it', () => {
+  const { autoStart } = setup('[]').tv;
+  assert.strictEqual(autoStart.get(), true);
+  autoStart.set(false);
+  assert.strictEqual(autoStart.get(), false);
+  assert.strictEqual(setup('[]', '').tv.autoStart, null);
+});
+
+test('The app has no access to the internet and does not register as home screen', () => {
+  const manifest = read('platforms/android-tv/AndroidManifest.xml');
+  assert.deepStrictEqual([...manifest.matchAll(/uses-permission android:name="android\.permission\.(\w+)"/g)].map((match) => match[1]), ['RECEIVE_BOOT_COMPLETED', 'FOREGROUND_SERVICE']);
+  assert.doesNotMatch(manifest, /category\.HOME/);
 });
