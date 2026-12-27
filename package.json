@@ -1,0 +1,13 @@
+{
+  "name": "smart-tv-launcher",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Glas-Startseite für Smart-TVs, gestartet auf Samsung Tizen 2.3",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build.js browser",
+    "test": "node --test \"tests/*.test.js\"",
+    "package:tizen-legacy": "node tools/package-tizen.js tizen-legacy"
+  }
+}

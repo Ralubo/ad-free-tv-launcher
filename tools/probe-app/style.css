@@ -1,0 +1,38 @@
+/* Bewusst ohne Grid, Flexbox und CSS-Variablen: Zielgerät ist WebKit 538 von 2015. */
+* { margin: 0; padding: 0; -webkit-box-sizing: border-box; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { background: #10151f; color: #f2f5fa; font-family: sans-serif; font-size: 28px; }
+body.video { background: transparent; }
+body.video #main { display: none; }
+
+h1 { position: absolute; left: 96px; top: 54px; font-size: 48px; font-weight: normal; }
+#platform { font-size: 28px; color: #9fb0c8; margin-left: 24px; }
+
+#list { position: absolute; left: 96px; top: 150px; width: 820px; height: 810px; overflow: hidden; }
+.head { height: 54px; line-height: 54px; color: #9fb0c8; font-size: 24px; }
+.item { height: 54px; line-height: 54px; padding: 0 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item.on { background: #f2f5fa; color: #10151f; }
+
+#side { position: absolute; left: 964px; top: 150px; width: 860px; height: 810px; }
+#stage { position: relative; width: 860px; height: 340px; overflow: hidden; background: #1d3557; }
+#shapes { position: absolute; left: 0; top: 0; width: 860px; height: 340px; }
+#shapes i { position: absolute; width: 220px; height: 220px; -webkit-border-radius: 110px; border-radius: 110px; }
+#shapes i:nth-child(1) { left: 60px; top: 40px; background: #e76f51; }
+#shapes i:nth-child(2) { left: 320px; top: 90px; background: #2a9d8f; }
+#shapes i:nth-child(3) { left: 580px; top: 30px; background: #e9c46a; }
+#glass { position: absolute; left: 230px; top: 80px; width: 400px; height: 180px; line-height: 180px; text-align: center;
+  background: rgba(255, 255, 255, 0.18); border: 2px solid rgba(255, 255, 255, 0.4); -webkit-border-radius: 24px; border-radius: 24px; }
+#stage.blur #shapes { -webkit-filter: blur(24px); filter: blur(24px); }
+#stage.backdrop #glass { -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+
+#log { margin-top: 24px; height: 446px; overflow: hidden; font-family: monospace; font-size: 22px; line-height: 30px; white-space: pre-wrap; word-wrap: break-word; }
+#help { position: absolute; left: 96px; bottom: 54px; color: #9fb0c8; font-size: 24px; }
+
+#sheet { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; padding: 40px 60px; background: #10151f; }
+body.sheet #sheet { display: block; }
+#sheet .title { height: 50px; font-size: 30px; }
+#sheet .cell { float: left; width: 590px; height: 38px; line-height: 38px; margin-right: 10px; font-size: 22px; white-space: nowrap; overflow: hidden; }
+#sheet .cell b { color: #e9c46a; font-weight: normal; }
+
+#hint { display: none; position: absolute; left: 96px; bottom: 54px; padding: 16px 28px; background: rgba(0, 0, 0, 0.7); }
+body.video #hint { display: block; }
