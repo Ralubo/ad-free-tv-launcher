@@ -53,7 +53,7 @@ HBO Max, Apple TV and WOW were not installed. The launcher recognises them by na
 
 | Feature | Result | Launcher version | Date |
 | --- | --- | --- | --- |
-| Installation and update | ✅ | 0.4.0, 0.4.1, 0.5.0 | 2026-12-28 |
+| Installation and update | ✅ | 0.4.0, 0.4.1, 0.5.0, 0.6.0 | 2026-12-28 |
 | Display | ✅ Seen in screenshots. Twice the intended size in 0.4.0, fixed in 0.4.1 | 0.4.1 | 2026-12-27 |
 | Recognising apps | ✅ All ten apps in the table above | 0.4.0, 0.4.1 | 2026-12-27 |
 | Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
@@ -62,14 +62,15 @@ HBO Max, Apple TV and WOW were not installed. The launcher recognises them by na
 | App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
 | Smoothness | ✅ Judged by eye. Half of 44 measured frames took 25 ms or longer, while key events from the PC also used the processor | 0.4.1 | 2026-12-27 |
 | Opening after waking up | ✅ Also when the home screen of Amazon was open before | 0.5.0 | 2026-12-28 |
-| Opening after a restart | ✅ About 45 seconds after the home screen of Amazon appears. Does not work after a force stop until the launcher was opened once | 0.5.0 | 2026-12-28 |
-| Picture in the app list of Amazon | ⚠️ The square icon had gray bars, the wide picture is not shown, even after deleting, installing again and restarting. Amazon seems to keep the old one for the package name | 0.5.0 | 2026-12-28 |
+| Opening after a restart | ✅ About 15 seconds after the home screen of Amazon appears, 45 seconds before 0.6.0. Does not work after a force stop until the launcher was opened once | 0.6.0 | 2026-12-28 |
+| Picture in the app list of Amazon | ⚠️ The icon is always squeezed into a square with gray bars, also a wide picture. A new picture only appeared with a new package name | 0.6.0 | 2026-12-28 |
+| Moving background | ✅ About 60 frames per second, measured with `dumpsys gfxinfo` | 0.6.0 | 2026-12-28 |
 | Renaming with the on-screen keyboard | – | | |
 | Removal | ✅ With `adb uninstall` | 0.5.0 | 2026-12-28 |
 
-Currently installed: 0.5.0. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
+Currently installed: 0.6.0. It opens in 1.5 seconds, or 0.4 seconds when it is still in memory.
 
 ## Open points
 
-- Picture in the app list, possibly with a new package name
+- Picture in the app list: a square icon with a transparent ground, so that the gray of Amazon fills the tile
 - On-screen keyboard

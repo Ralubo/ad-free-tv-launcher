@@ -10,7 +10,7 @@
         <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>
         <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
     </queries>
-    <!-- Fire TV shows the icon instead of the banner in a 16:9 frame, so both are the same wide picture -->
+    <!-- Fire TV shows the icon instead of the banner and squeezes it into a square on a gray 16:9 tile -->
     <application android:label="Launcher" android:icon="@drawable/banner" android:banner="@drawable/banner" android:theme="@style/Launcher" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode">
