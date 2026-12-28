@@ -43,11 +43,14 @@ Last updated: 2026-12-28
 | Joyn | `de.prosiebensat1digital.seventv` |
 | ARD Mediathek | `de.swr.ard.avp.mobile.android.amazon` |
 | ZDF Mediathek | `com.zdf.android.mediathek`, not marked as a TV app |
+| HBO Max | `com.hbo.hbonow` |
+| Apple TV | `com.apple.atve.amazon.appletv` |
+| WOW | `de.sky.online` |
 | Paramount+ | `com.cbs.ca` |
 | Spotify | `com.spotify.tv.android` |
 | Crunchyroll | `com.crunchyroll.crunchyroid` |
 
-HBO Max, Apple TV and WOW were not installed. The launcher recognises them by name.
+The launcher recognises HBO Max, Apple TV and WOW by name.
 
 ## Features
 
@@ -55,11 +58,11 @@ HBO Max, Apple TV and WOW were not installed. The launcher recognises them by na
 | --- | --- | --- | --- |
 | Installation and update | ✅ | 0.4.0, 0.4.1, 0.5.0, 0.6.0, 0.6.1 | 2026-12-28 |
 | Display | ✅ Seen in screenshots. Twice the intended size in 0.4.0, fixed in 0.4.1 | 0.4.1 | 2026-12-27 |
-| Recognising apps | ✅ All ten apps in the table above | 0.4.0, 0.4.1 | 2026-12-27 |
+| Recognising apps | ✅ All apps in the table above, also those installed later | 0.6.1 | 2026-12-28 |
 | Launching apps | ✅ Netflix and YouTube, the others not tried | 0.4.0 | 2026-12-27 |
 | Remote control, settings | ✅ | 0.4.0, 0.4.1 | 2026-12-27 |
 | Interface language following the device | ✅ German | 0.4.0 | 2026-12-27 |
-| App banners as tiles | ✅ For all ten apps | 0.4.1 | 2026-12-27 |
+| App banners as tiles | ✅ For all apps in the table above | 0.6.1 | 2026-12-28 |
 | Smoothness | ✅ Judged by eye. Half of 44 measured frames took 25 ms or longer, while key events from the PC also used the processor | 0.4.1 | 2026-12-27 |
 | Opening after waking up | ✅ Also when the home screen of Amazon was open before | 0.6.1 | 2026-12-28 |
 | Opening after a restart | ✅ About 15 seconds after the home screen of Amazon appears, 45 seconds before 0.6.0. Does not work after a force stop until the launcher was opened once | 0.6.0 | 2026-12-28 |
